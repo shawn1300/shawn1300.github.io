@@ -6,6 +6,8 @@
 
 **在线访问**：[shawn1300.cc.cd](https://shawn1300.cc.cd)
 
+**维护入口**　[页面与维护地图](docs/site-map.md) · [常改位置](docs/site-map.md#常改位置) · [后台与登录](docs/site-map.md#后台与登录) · [接口索引](docs/site-map.md#接口索引)
+
 ---
 
 ## 技术栈
@@ -16,7 +18,7 @@
 | 语言 | TypeScript 5 |
 | 样式 | [Tailwind CSS 4](https://tailwindcss.com/) + [shadcn/ui](https://ui.shadcn.com/) |
 | 数据库 | [Supabase](https://supabase.com/) PostgreSQL |
-| 认证 | Supabase Auth (email/password) |
+| 认证 | Supabase Auth 站主账号、密码与 TOTP 二次验证 |
 | 存储 | Supabase Storage |
 | 渲染 | react-markdown + highlight.js |
 | 部署 | Vercel |
@@ -33,7 +35,9 @@
 - **多语言** — 简体中文、英文、日文手动切换，语言写入 Cookie，不读取浏览器语言
 - **自动翻译** — DeepSeek 每天增量翻译，只翻译有变化的 Markdown 块
 - **响应式** — 适配桌面 & 移动端
-- **双主题** — 暖白亮色默认，可切换深炭蓝暗色，并保存主题偏好
+- **主题** — 按客户端时区估算日出日落，支持手动固定浅色或深色
+- **环境监测** — `/environment` 与 `/environment/dormitory` 展示场所读数和趋势
+- **站主工具** — Cisco Lab 实验资料与阅后即焚链接创建
 - **服务器状态** — 独立的 /status 页面汇总 Komari 节点状态与资源使用率
 
 ## 项目结构
@@ -42,7 +46,11 @@
 shawn1300/
 ├── app/                    # Next.js App Router
 │   ├── [locale]/           # 语言路由（中文无前缀，英文 /en，日文 /ja）
-│   │   ├── (blog)/         # 前台与后台页面
+│   │   ├── (blog)/         # 共用页头、页脚的前台、登录与后台页面
+│   │   ├── (burn)/         # 一次性消息领取
+│   │   ├── (environment)/  # 环境监测
+│   │   ├── (status)/       # 服务器状态
+│   │   ├── (labs)/         # 私有实验阅读页
 │   │   └── (celebration)/  # 独立庆祝页面
 │   └── api/                # API Routes
 ├── components/             # React 组件

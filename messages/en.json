@@ -66,9 +66,9 @@
     "title": "About",
     "description": "About me and this blog",
     "intro": "Hi, I'm Shawn.",
-    "paragraph1": "This is my personal blog for technical ideas, project notes, and everyday writing. I value simplicity, love creating, and believe that less is more.",
-    "paragraph2": "I built the blog from scratch with Next.js, TypeScript, Tailwind CSS, and Supabase, and deploy it on Vercel. It supports two themes, Markdown writing, and real-time comments.",
-    "paragraph3": "Every line of this blog was created with AI assistance—from architecture, database modeling, and page layout to implementation, debugging, and deployment. It is an experiment showing how ideas and taste can become something real with AI's help.",
+    "paragraph1": "This is my personal blog, where I keep technical notes, share what I’ve learned from projects, and occasionally write about everyday life.",
+    "paragraph2": "I built this blog with Next.js, TypeScript, Tailwind CSS, and Supabase. It’s hosted on Vercel and supports Markdown, real-time comments, and light and dark themes.",
+    "paragraph3": "I’ve used AI to help with everything from the initial page layouts and database design to new features and routine maintenance.",
     "contact": "Contact"
   },
   "Friends": {
@@ -119,6 +119,18 @@
     "posts": "Posts · {count}",
     "diaries": "Diaries · {count}",
     "close": "Close search"
+  },
+  "Theme": {
+    "label": "Theme ({mode})",
+    "auto": "Auto (sunrise and sunset)",
+    "light": "Light",
+    "dark": "Dark",
+    "estimate": "Estimated for the time zone’s reference city",
+    "sunrise": "Sunrise",
+    "sunset": "Sunset",
+    "polarDay": "Polar day",
+    "polarNight": "Polar night",
+    "fallback": "Unknown location. Light mode runs from 06:00 to 18:00 local time."
   },
   "Accessibility": {
     "backToTop": "Back to top",
@@ -478,6 +490,8 @@
     "co2_poor": "Poor"
   },
   "Status": {
+    "title": "Server status",
+    "subtitle": "Live server health, resource usage, and network traffic.",
     "metadataTitle": "Server status",
     "metadataDescription": "Live server health, resource usage, and network traffic.",
     "brand": "SHAWN · STATUS",

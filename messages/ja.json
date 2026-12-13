@@ -66,9 +66,9 @@
     "title": "このブログについて",
     "description": "私とこのブログについて",
     "intro": "こんにちは、Shawnです。",
-    "paragraph1": "ここは技術的な考え、プロジェクトの経験、日々の出来事を記録する個人ブログです。ミニマルを大切にし、ものづくりを愛し、「少ないほど豊か」という考えを信じています。",
-    "paragraph2": "このブログは Next.js、TypeScript、Tailwind CSS、Supabase を使って一から構築し、Vercel にデプロイしています。2つのテーマ、Markdown、リアルタイムコメントに対応しています。",
-    "paragraph3": "このブログのすべてのコードは、設計、データベース、レイアウトから実装、デバッグ、デプロイまで AI の支援を受けて作られました。アイデアと感性があれば、AI とともに形にできることを示す実験でもあります。",
+    "paragraph1": "技術メモやプロジェクトで学んだことをまとめている個人ブログです。たまに日々の出来事も書いています。",
+    "paragraph2": "このブログは Next.js、TypeScript、Tailwind CSS、Supabase を使って構築し、Vercel にデプロイしています。Markdown での執筆、リアルタイムコメント、ライトモードとダークモードの切り替えに対応しています。",
+    "paragraph3": "当初のページレイアウトやデータベースの設計から、その後の機能追加や日々のメンテナンスまで、AI を活用しています。",
     "contact": "連絡先"
   },
   "Friends": {
@@ -119,6 +119,18 @@
     "posts": "記事 · {count} 件",
     "diaries": "日記 · {count} 件",
     "close": "検索を閉じる"
+  },
+  "Theme": {
+    "label": "テーマ（{mode}）",
+    "auto": "日の出・日の入りに合わせる",
+    "light": "ライト",
+    "dark": "ダーク",
+    "estimate": "タイムゾーンの代表地点で推定",
+    "sunrise": "日の出",
+    "sunset": "日の入",
+    "polarDay": "白夜",
+    "polarNight": "極夜",
+    "fallback": "地点不明のため、現地時間の 06:00 から 18:00 までライト表示にします。"
   },
   "Accessibility": {
     "backToTop": "ページ上部へ",
@@ -478,6 +490,8 @@
     "co2_poor": "不十分"
   },
   "Status": {
+    "title": "サーバー稼働状況",
+    "subtitle": "サーバーの稼働状況、リソース使用率、ネットワーク通信量。",
     "metadataTitle": "サーバー稼働状況",
     "metadataDescription": "サーバーの稼働状況、リソース使用率、ネットワーク通信量。",
     "brand": "SHAWN · STATUS",

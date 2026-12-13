@@ -66,9 +66,9 @@
     "title": "关于",
     "description": "关于我和这个博客",
     "intro": "嗨，我是 Shawn。",
-    "paragraph1": "这里是我的个人博客，用来记录技术思考、项目经验和生活随笔。崇尚极简，热爱创造，相信「少即是多」。",
-    "paragraph2": "博客从零搭建，使用 Next.js、TypeScript、Tailwind CSS 和 Supabase，部署在 Vercel 上。支持双主题、Markdown 写作和实时评论。",
-    "paragraph3": "这个博客的每一行代码都在 AI 的辅助下完成——从架构设计、数据库建模和页面布局，到功能实现、问题修复与部署调试。它证明了在今天，只要有想法和审美，AI 可以帮助我们把想法变成现实。",
+    "paragraph1": "这里是我的个人博客，主要用来整理技术笔记、记录项目经验，偶尔也写些生活随笔。",
+    "paragraph2": "博客使用 Next.js、TypeScript、Tailwind CSS 和 Supabase 搭建，部署在 Vercel 上。支持 Markdown 写作、实时评论和深浅色主题切换。",
+    "paragraph3": "从最初的页面布局和数据库设计，到后续的功能开发和日常维护，我都用到了 AI。",
     "contact": "联系方式"
   },
   "Friends": {
@@ -119,6 +119,18 @@
     "posts": "文章 · {count} 篇",
     "diaries": "日记 · {count} 篇",
     "close": "关闭搜索"
+  },
+  "Theme": {
+    "label": "主题（{mode}）",
+    "auto": "自动跟随日出日落",
+    "light": "浅色",
+    "dark": "深色",
+    "estimate": "按时区代表地点估算",
+    "sunrise": "日出",
+    "sunset": "日落",
+    "polarDay": "极昼",
+    "polarNight": "极夜",
+    "fallback": "未识别地点，按当地 06:00 至 18:00 使用浅色。"
   },
   "Accessibility": {
     "backToTop": "返回顶部",
@@ -478,6 +490,8 @@
     "co2_poor": "较差"
   },
   "Status": {
+    "title": "服务器状态",
+    "subtitle": "服务器运行状态、资源使用率和网络流量。",
     "metadataTitle": "服务器状态",
     "metadataDescription": "服务器运行状态、资源使用率和网络流量。",
     "brand": "SHAWN · STATUS",
