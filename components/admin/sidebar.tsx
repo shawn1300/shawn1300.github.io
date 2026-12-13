@@ -1,11 +1,12 @@
 "use client";
 
-import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/client";
-import { useTranslations } from "next-intl";
+import { localePath, type Locale } from "@/i18n/routing";
+import { useLocale, useTranslations } from "next-intl";
 
 const navItems = [
   { href: "/admin", label: "dashboard", exact: true },
@@ -17,18 +18,19 @@ const navItems = [
   { href: "/admin/gallery", label: "gallery" },
   { href: "/admin/comments", label: "comments" },
   { href: "/admin/translations", label: "translations" },
+  { href: "/admin/labs", label: "labs" },
   { href: "/admin/burn", label: "burn", exact: true },
 ];
 
 export function AdminSidebar() {
   const pathname = usePathname();
-  const router = useRouter();
+  const locale = useLocale() as Locale;
   const t = useTranslations("Admin.sidebar");
 
   const handleLogout = async () => {
     const supabase = createClient();
     await supabase.auth.signOut();
-    router.push("/admin/login");
+    window.location.replace(localePath(locale, "/admin/login"));
   };
 
   const isItemActive = (item: (typeof navItems)[number]) =>

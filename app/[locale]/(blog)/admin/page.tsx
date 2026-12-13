@@ -1,4 +1,4 @@
-import { createServerSupabase } from "@/lib/supabase/server";
+import { requireAdminPage } from "@/lib/supabase/authenticated-admin";
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 
@@ -7,26 +7,26 @@ export const dynamic = "force-dynamic";
 export default async function AdminDashboard({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Admin.dashboard" });
-  const supabase = await createServerSupabase();
+  const supabase = await requireAdminPage(locale);
 
   // 获取统计数据
   const { count: publishedCount } = await supabase
     .from("posts")
-    .select("*", { count: "exact", head: true })
+    .select("id", { count: "exact", head: true })
     .eq("status", "published");
 
   const { count: draftCount } = await supabase
     .from("posts")
-    .select("*", { count: "exact", head: true })
+    .select("id", { count: "exact", head: true })
     .eq("status", "draft");
 
   const { count: commentCount } = await supabase
     .from("comments")
-    .select("*", { count: "exact", head: true });
+    .select("id", { count: "exact", head: true });
 
   const { count: categoryCount } = await supabase
     .from("categories")
-    .select("*", { count: "exact", head: true });
+    .select("id", { count: "exact", head: true });
 
   const stats = [
     { label: t("publishedPosts"), value: publishedCount || 0 },

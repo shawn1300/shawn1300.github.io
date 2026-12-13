@@ -1,5 +1,6 @@
+import { getAdminSession } from "@/lib/supabase/authenticated-admin";
 import { NextRequest, NextResponse } from "next/server";
-import { createServiceClient, createServerSupabase } from "@/lib/supabase/server";
+import { createAdminSupabase } from "@/lib/supabase/server";
 
 /**
  * 从请求中提取客户端 IP
@@ -28,7 +29,7 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const supabase = await createServiceClient();
+    const supabase = createAdminSupabase();
     const { data, error } = await supabase
       .from("comments")
       .select("id, post_id, author_name, content, created_at")
@@ -71,7 +72,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const supabase = await createServiceClient();
+    const supabase = createAdminSupabase();
     const deleteToken = crypto.randomUUID();
     const ip = getClientIP(request);
 
@@ -120,13 +121,10 @@ export async function DELETE(request: NextRequest) {
   }
 
   try {
-    const supabase = await createServiceClient();
+    const supabase = createAdminSupabase();
 
     // 管理员登录 → 直接删
-    const serverSupabase = await createServerSupabase();
-    const { data: { user } } = await serverSupabase.auth.getUser();
-
-    if (user) {
+    if ((await getAdminSession()).status === "allowed") {
       const { error } = await supabase.from("comments").delete().eq("id", id);
       if (error) throw error;
       return NextResponse.json({ success: true });

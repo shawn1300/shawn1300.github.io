@@ -1,18 +1,14 @@
+import { getAdminSession } from "@/lib/supabase/authenticated-admin";
 import { revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 
 import { runTranslationSync } from "@/lib/i18n/sync";
-import { createServerSupabase } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
 
 export async function POST() {
-  const supabase = await createServerSupabase();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) {
+  if ((await getAdminSession()).status !== "allowed") {
     return NextResponse.json(
       { success: false, code: "UNAUTHORIZED" },
       { status: 401 }

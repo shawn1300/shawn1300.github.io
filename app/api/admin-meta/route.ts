@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { createServiceClient } from "@/lib/supabase/server";
+import { createAuthenticatedAdminContext } from "@/lib/supabase/authenticated-admin";
 
 /**
  * GET /api/admin-meta
@@ -7,7 +7,11 @@ import { createServiceClient } from "@/lib/supabase/server";
  */
 export async function GET() {
   try {
-    const supabase = await createServiceClient();
+    const context = await createAuthenticatedAdminContext();
+    if (!context) {
+      return NextResponse.json({ success: false, error: "请先登录" }, { status: 401 });
+    }
+    const { supabase } = context;
 
     const [catRes, tagRes] = await Promise.all([
       supabase.from("categories").select("*").order("name"),

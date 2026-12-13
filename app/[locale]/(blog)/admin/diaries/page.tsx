@@ -1,5 +1,5 @@
 import { Link } from "@/i18n/navigation";
-import { createServerSupabase } from "@/lib/supabase/server";
+import { requireAdminPage } from "@/lib/supabase/authenticated-admin";
 import { Button } from "@/components/ui/button";
 import { formatDate } from "@/lib/utils";
 import { DeleteDiaryButton } from "@/components/admin/delete-diary-button";
@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export default async function AdminDiariesPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Admin.content" });
-  const supabase = await createServerSupabase();
+  const supabase = await requireAdminPage(locale);
 
   const { data: diaries } = await supabase
     .from("diaries")

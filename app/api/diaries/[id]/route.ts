@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { createAuthenticatedAdminContext } from "@/lib/supabase/authenticated-admin";
-import { createServiceClient } from "@/lib/supabase/server";
 
 /**
  * GET /api/diaries/[id]
@@ -13,7 +12,11 @@ export async function GET(
 ) {
   try {
     const { id } = await params;
-    const supabase = await createServiceClient();
+    const context = await createAuthenticatedAdminContext();
+    if (!context) {
+      return NextResponse.json({ success: false, error: "请先登录" }, { status: 401 });
+    }
+    const { supabase } = context;
 
     const { data: diary, error } = await supabase
       .from("diaries")
@@ -48,6 +51,15 @@ export async function PUT(
 ) {
   try {
     const { id } = await params;
+    const context = await createAuthenticatedAdminContext();
+    if (!context) {
+      return NextResponse.json(
+        { success: false, error: "请先登录" },
+        { status: 401 }
+      );
+    }
+    const { supabase } = context;
+
     const body = await request.json();
     const { title, slug, content } = body;
 
@@ -57,15 +69,6 @@ export async function PUT(
         { status: 400 }
       );
     }
-
-    const context = await createAuthenticatedAdminContext();
-    if (!context) {
-      return NextResponse.json(
-        { success: false, error: "请先登录" },
-        { status: 401 }
-      );
-    }
-    const { supabase } = context;
 
     const { data: diary, error } = await supabase
       .from("diaries")

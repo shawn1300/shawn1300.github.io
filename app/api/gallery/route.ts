@@ -1,5 +1,5 @@
+import { getAdminSession } from "@/lib/supabase/authenticated-admin";
 import { NextRequest, NextResponse } from "next/server";
-import { createServerSupabase } from "@/lib/supabase/server";
 
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || "";
 const REPO = "shawn1300/shawn1300.github.io";
@@ -13,9 +13,7 @@ const IMG_EXTS = ["jpg", "jpeg", "png", "gif", "webp", "svg"];
  * 校验当前请求是否已登录，未登录返回 401 响应，已登录返回 null
  */
 async function requireUser(): Promise<NextResponse | null> {
-  const supabase = await createServerSupabase();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) {
+  if ((await getAdminSession()).status !== "allowed") {
     return NextResponse.json(
       { success: false, error: "请先登录" },
       { status: 401 }

@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { createAuthenticatedAdminContext } from "@/lib/supabase/authenticated-admin";
-import { createServiceClient } from "@/lib/supabase/server";
 
 /**
  * GET /api/posts/[id]
@@ -13,7 +12,11 @@ export async function GET(
 ) {
   try {
     const { id } = await params;
-    const supabase = await createServiceClient();
+    const context = await createAuthenticatedAdminContext();
+    if (!context) {
+      return NextResponse.json({ success: false, error: "请先登录" }, { status: 401 });
+    }
+    const { supabase } = context;
 
     const { data: post, error } = await supabase
       .from("posts")
@@ -66,6 +69,15 @@ export async function PUT(
 ) {
   try {
     const { id } = await params;
+    const context = await createAuthenticatedAdminContext();
+    if (!context) {
+      return NextResponse.json(
+        { success: false, error: "请先登录" },
+        { status: 401 }
+      );
+    }
+    const { supabase } = context;
+
     const body = await request.json();
     const { title, slug, content, excerpt, cover_image, category_id, tags, status } = body;
 
@@ -75,15 +87,6 @@ export async function PUT(
         { status: 400 }
       );
     }
-
-    const context = await createAuthenticatedAdminContext();
-    if (!context) {
-      return NextResponse.json(
-        { success: false, error: "请先登录" },
-        { status: 401 }
-      );
-    }
-    const { supabase } = context;
 
     // 更新文章
     const { data: post, error } = await supabase

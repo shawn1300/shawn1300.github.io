@@ -1,6 +1,7 @@
+import { getAdminSession } from "@/lib/supabase/authenticated-admin";
 import { NextResponse } from "next/server";
 
-import { createAdminSupabase, createServerSupabase } from "@/lib/supabase/server";
+import { createAdminSupabase } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
 
@@ -12,11 +13,7 @@ const targets = {
 } as const;
 
 export async function POST(request: Request) {
-  const authClient = await createServerSupabase();
-  const {
-    data: { user },
-  } = await authClient.auth.getUser();
-  if (!user) {
+  if ((await getAdminSession()).status !== "allowed") {
     return NextResponse.json(
       { success: false, code: "UNAUTHORIZED" },
       { status: 401 }

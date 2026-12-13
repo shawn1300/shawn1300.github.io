@@ -8,6 +8,15 @@ import { createAuthenticatedAdminContext } from "@/lib/supabase/authenticated-ad
  */
 export async function POST(request: NextRequest) {
   try {
+    const context = await createAuthenticatedAdminContext();
+    if (!context) {
+      return NextResponse.json(
+        { success: false, error: "请先登录" },
+        { status: 401 }
+      );
+    }
+    const { supabase, user } = context;
+
     const body = await request.json();
     const { title, slug, content } = body;
 
@@ -17,15 +26,6 @@ export async function POST(request: NextRequest) {
         { status: 400 }
       );
     }
-
-    const context = await createAuthenticatedAdminContext();
-    if (!context) {
-      return NextResponse.json(
-        { success: false, error: "请先登录" },
-        { status: 401 }
-      );
-    }
-    const { supabase, user } = context;
 
     const { data: diary, error } = await supabase
       .from("diaries")

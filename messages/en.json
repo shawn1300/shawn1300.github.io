@@ -164,7 +164,8 @@
       "translations": "Translations",
       "burn": "Burn after reading",
       "backToBlog": "Back to blog",
-      "logout": "Sign out"
+      "logout": "Sign out",
+      "labs": "Cisco Lab"
     },
     "dashboard": {
       "title": "Admin",
@@ -333,6 +334,38 @@
       "statusComplete": "Complete",
       "statusPartial": "Partial",
       "statusFailed": "Failed"
+    },
+    "mfa": {
+      "title": "Two-step verification",
+      "enroll": "Scan the QR code with Google Authenticator or Microsoft Authenticator, then enter the six-digit code.",
+      "verify": "Enter the six-digit code for Shawn Blog from your authenticator app.",
+      "forbidden": "This account cannot access the dashboard.",
+      "unconfigured": "Configure BURN_OWNER_USER_ID to enable admin access.",
+      "start": "Generate QR code",
+      "qr": "Authenticator setup QR code",
+      "manual": "Enter the setup key manually",
+      "code": "Six-digit code",
+      "confirm": "Verify and sign in",
+      "cancel": "Sign out and start over",
+      "error": "Authenticator unavailable. Refresh and try again.",
+      "wrongCode": "Check your device clock and try a new code."
+    },
+    "labs": {
+      "encor": "ENCOR lab walkthroughs",
+      "guide": "ENCOR solution guide",
+      "enarsi": "ENARSI lab walkthroughs",
+      "intro": "Progress is saved in this browser separately for each version.",
+      "temporary": "Temporary online collection. Not yet checked against the training screenshots.",
+      "custom": "Custom lab collection",
+      "replace": "Replace ENARSI labs",
+      "hint": "Choose a self-contained HTML file up to 32 MB, including images and scripts.",
+      "confirm": "Replace the current ENARSI labs with {name}? Keep a copy of the original first.",
+      "invalid": "Select a complete HTML file up to 32 MB.",
+      "uploading": "Uploading labs…",
+      "saved": "Labs updated.",
+      "failed": "Check your connection and sign-in status, then retry.",
+      "loading": "Loading lab…",
+      "storage": "Browser storage unavailable. Progress may be lost."
     }
   },
   "Burn": {

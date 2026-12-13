@@ -1,5 +1,5 @@
 import { Link } from "@/i18n/navigation";
-import { createServerSupabase } from "@/lib/supabase/server";
+import { requireAdminPage } from "@/lib/supabase/authenticated-admin";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { formatDate } from "@/lib/utils";
@@ -17,7 +17,7 @@ type AdminPost = Post & {
 export default async function AdminPostsPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Admin.content" });
-  const supabase = await createServerSupabase();
+  const supabase = await requireAdminPage(locale);
 
   const { data: posts, error } = await supabase
     .from("posts")
