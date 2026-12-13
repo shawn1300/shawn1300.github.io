@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 export default function NotFound() {
   const t = useTranslations("NotFound");
   return (
-    <div className="flex flex-col items-center justify-center min-h-[60vh] px-6">
+    <div className="sky-missing flex flex-col items-center justify-center min-h-[60vh] px-6">
       <p className="text-6xl font-light text-muted-foreground/30 select-none">404</p>
       <p className="mt-4 text-sm text-muted-foreground">
         {t("message")}

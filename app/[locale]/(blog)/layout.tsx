@@ -13,7 +13,7 @@ export default function BlogLayout({
   return (
     <ThemeProvider>
       <MusicProvider>
-        <div className="min-h-screen flex flex-col">
+        <div className="sky-site min-h-screen flex flex-col">
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />

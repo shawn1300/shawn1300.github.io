@@ -120,9 +120,9 @@ export default function GalleryPage() {
   // ── 加载中 ──
   if (loading) {
     return (
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 py-12 sm:py-24">
+      <div className="sky-column sky-gallery">
+        <div className="sky-banner"><h1>{t("title")}</h1></div>
         <div className="mb-8 space-y-2">
-          <h1 className="text-sm font-medium tracking-tight text-foreground">{t("title")}</h1>
           <p className="text-sm text-muted-foreground">{t("loading")}</p>
         </div>
         <div className="aspect-[4/3] rounded-lg border border-border/60 bg-muted/30 animate-pulse" />
@@ -133,9 +133,9 @@ export default function GalleryPage() {
   // ── 空 ──
   if (images.length === 0) {
     return (
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 py-12 sm:py-24">
+      <div className="sky-column sky-gallery">
+        <div className="sky-banner"><h1>{t("title")}</h1></div>
         <div className="mb-8 space-y-2">
-          <h1 className="text-sm font-medium tracking-tight text-foreground">{t("title")}</h1>
           <p className="text-sm text-muted-foreground">{t("description")}</p>
         </div>
         <div className="py-20 text-center">
@@ -148,10 +148,10 @@ export default function GalleryPage() {
   const current = images[index];
 
   return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-6 py-12 sm:py-24">
+    <div className="sky-column sky-gallery">
+      <div className="sky-banner"><h1>{t("title")}</h1></div>
       <div className="mb-8 flex items-end justify-between">
         <div className="space-y-2">
-          <h1 className="text-sm font-medium tracking-tight text-foreground">{t("title")}</h1>
           <p className="text-sm text-muted-foreground leading-relaxed">
             {view === "single"
               ? t("singleHint")

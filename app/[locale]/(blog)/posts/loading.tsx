@@ -1,6 +1,7 @@
 export default function PostLoading() {
   return (
-    <div className="mx-auto max-w-2xl px-6 py-16 sm:py-24 space-y-6 animate-pulse">
+    <div className="sky-column sky-reading space-y-6 animate-pulse">
+      <div className="sky-banner" />
       <div className="h-3 w-24 bg-muted rounded" />
       <div className="h-7 w-3/4 bg-muted rounded" />
       <div className="space-y-3 mt-10">

@@ -16,7 +16,7 @@ export default async function LabPage({ params }: { params: Promise<{ locale: Lo
   const t = await getTranslations({ locale, namespace: "Admin.labs" });
   return (
     <main className="flex h-dvh flex-col">
-      <header className="flex h-11 shrink-0 items-center gap-4 border-b px-4 text-sm">
+      <header className="sky-lab-head flex h-11 shrink-0 items-center gap-4 border-b px-4 text-sm">
         <Link href="/admin/labs" className="flex shrink-0 items-center gap-2 hover:underline">
           <ArrowLeft className="size-4" aria-hidden /> Cisco Lab
         </Link>

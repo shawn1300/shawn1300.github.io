@@ -10,11 +10,12 @@
 
 | 想改什么 | 先打开 | 还要检查 |
 | --- | --- | --- |
-| 顶部栏目、顺序、手机菜单 | [header.tsx](../components/layout/header.tsx) 的 `navItems` | 桌面和手机共用栏目数据。文案在 `messages/*.json → Navigation`。 |
+| 顶部栏目、顺序、手机导航 | [header.tsx](../components/layout/header.tsx) 的 `navItems` | 桌面和手机共用栏目数据。文案在 `messages/*.json → Navigation`。 |
 | 页脚平台、图标、排列 | [footer.tsx](../components/layout/footer.tsx) | 左侧当前年份与 Shawn，中央座右铭，右侧 [Bilibili](https://space.bilibili.com/4790056) 和 [GitHub](https://github.com/shawn1300)。桌面有文字，手机点图标。 |
 | 页脚座右铭 | [简中](../messages/zh-CN.json)、[英文](../messages/en.json)、[日文](../messages/ja.json) 的 `Footer.motto` | 中文和日文当前均为「もう、何も怖くない！」。修改一份语言文件只影响该语言。 |
-| 哪些页面有页头、页脚 | [博客共享布局](../app/%5Blocale%5D/%28blog%29/layout.tsx) | 包含前台、登录及普通后台。环境、状态、领取消息、实验阅读和纪念卡各自独立。请勿在每个内容页重复挂载。 |
-| 头像、标签页图标 | [站主头像](../public/shawn.jpg)、[站点图标](../app/icon.png) | 埃舍尔《瀑布》是页头头像。标签页单独使用 `app/icon.png`。旧兔子文件和 `.bak` 不等于生效图标。 |
+| 哪些页面有页头、页脚 | [博客共享布局](../app/%5Blocale%5D/%28blog%29/layout.tsx) | 前台、登录及普通后台共用页脚。登录与后台显示各自的站点入口。环境、状态、领取消息、实验阅读和纪念卡各自独立。请勿在每个内容页重复挂载。 |
+| 头像、标签页图标 | [站主头像](../public/shawn.jpg)、[站点图标](../app/icon.png) | 埃舍尔《瀑布》是页头头像。默认使用 `app/icon.png`。主题提供器按页面切换白天猫咪、夜间月猫和日记风铃。 |
+| 夏日插画、版式与移动适配 | [summer.css](../app/summer.css)、[插画和图标](../public/summer/) | 首页用 station 和 twilight，日记用 window，环境和服务器分别用 breeze 和 observatory。首页按 `---` 分出系列名，封面保留在文章详情页。 |
 | 排版、亮暗色、字体 | [globals.css](../app/globals.css)、[根布局](../app/%5Blocale%5D/layout.tsx) | 根布局负责字体、语言、元数据、视口。仪表盘与纪念页还各有局部 CSS。 |
 | 自动日夜与手动主题 | [主题菜单](../components/theme-toggle.tsx) → [主题提供器](../components/theme-provider.tsx) → [日出日落计算](../lib/solar-theme.ts) | 浏览器时区对应 [代表地点](../lib/zone-points.json)，不请求定位。选择保存在 `shawn.theme.mode`。没有坐标时用当地 06:00–18:00。 |
 | 中英日切换、默认语言 | [routing.ts](../i18n/routing.ts)、[proxy.ts](../proxy.ts)、[切换按钮](../components/language-switcher.tsx) | 切换时保留当前路径与查询参数。检查 `BLOG_LOCALE` Cookie、[请求配置](../i18n/request.ts) 和 [导航封装](../i18n/navigation.ts)。 |
@@ -55,7 +56,7 @@ app/
 | 网址 | 页面 | 功能 | 关联文件与注意事项 | 入口 |
 | --- | --- | --- | --- | --- |
 | `/` | 首页 | 文章倒序列表及分类筛选，最多读取 50 篇已发布文章。卡片点进详情。 | `components/posts/post-list.tsx`、`post-card.tsx`，查询在 `lib/posts.ts`。 | [源码](../app/%5Blocale%5D/%28blog%29/page.tsx) |
-| `/categories` | 分类 | 展示类别和已发布篇数，点击后进入 `/?category=分类slug`。 | `getCategoriesWithCount` 决定数量，筛选逻辑在首页。没有单独的标签列表页。 | [源码](../app/%5Blocale%5D/%28blog%29/categories/page.tsx) |
+| `/categories` | 分类 | 展开分类查看文章，点击分类筛选链接进入 `/?category=分类slug`。 | `getCategoriesWithCount` 决定数量，筛选逻辑在首页。没有单独的标签列表页。 | [源码](../app/%5Blocale%5D/%28blog%29/categories/page.tsx) |
 | `/archive` | 归档 | 按年月浏览文章，点击标题打开详情。 | `getAllPublishedPosts` 最多读取 500 篇，分组及日期显示在页面内。 | [源码](../app/%5Blocale%5D/%28blog%29/archive/page.tsx) |
 | `/posts/[slug]` | 文章详情 | 按 slug 取已发布文章，显示封面、日期、分类、标签、Markdown、翻译提示和评论。 | `lib/posts.ts`、`components/posts/markdown-renderer.tsx`、`components/comments/`。 | [源码](../app/%5Blocale%5D/%28blog%29/posts/%5Bslug%5D/page.tsx) |
 | `/diaries` | 日记列表 | 按年月展示标题和日期，链接到日记详情。 | `lib/diaries.ts` 的 `getAllDiaries` 最多取 1,000 条，月份和分组在页面内。 | [源码](../app/%5Blocale%5D/%28blog%29/diaries/page.tsx) |

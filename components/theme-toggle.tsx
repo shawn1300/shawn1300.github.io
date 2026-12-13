@@ -24,7 +24,7 @@ export function ThemeToggle() {
   if (!solar?.state) return <span className="size-7" />;
 
   const { state, select } = solar;
-  const Icon = state.mode === "auto" ? SunMoon : state.mode === "light" ? Sun : Moon;
+  const Icon = state.mode === "auto" ? SunMoon : state.mode === "light" ? Moon : Sun;
   const time = (at?: number) => at == null ? "—" : new Date(at).toLocaleTimeString("en-GB", {
     hour: "2-digit", minute: "2-digit", hourCycle: "h23",
   });

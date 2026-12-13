@@ -18,7 +18,7 @@ export function PostList({ posts, emptyMessage = "", locale }: PostListProps) {
   }
 
   return (
-    <div className="divide-y divide-border/40">
+    <div className="sky-posts">
       {posts.map((post) => (
         <PostCard key={post.id} post={post} locale={locale} />
       ))}

@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, useContext, useLayoutEffect, useRef, useState } from "react";
+import { usePathname } from "@/i18n/navigation";
+import { createContext, useEffect, useContext, useLayoutEffect, useRef, useState } from "react";
 import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes";
 import { watchSolarTheme, type SolarTheme, type ThemeMode } from "@/lib/solar-theme";
 
@@ -13,6 +14,18 @@ export const useSolarTheme = () => useContext(SolarContext);
 
 function SolarController({ children }: { children: React.ReactNode }) {
   const { theme, setTheme } = useTheme();
+  const pathname = usePathname();
+  const diary = pathname === "/diaries" || pathname.startsWith("/diaries/");
+  const icon = diary ? "chime" : theme === "dark" ? "moon" : "cat";
+
+  useEffect(() => {
+    const link = document.createElement("link");
+    link.rel = "icon";
+    link.type = "image/svg+xml";
+    link.href = `/summer/${icon}.svg`;
+    document.head.appendChild(link);
+    return () => link.remove();
+  }, [icon]);
   const [state, setState] = useState<SolarTheme | null>(null);
   const controller = useRef<ReturnType<typeof watchSolarTheme> | null>(null);
 

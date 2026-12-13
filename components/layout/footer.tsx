@@ -6,7 +6,7 @@ export function Footer() {
   const t = useTranslations("Footer");
   return (
     <footer className="border-t border-border/60 text-muted-foreground">
-      <div className="mx-auto grid min-h-16 max-w-5xl grid-cols-[1fr_auto] items-center gap-x-3 px-4 py-3 text-xs sm:grid-cols-[1fr_auto_1fr] sm:px-6">
+      <div className="mx-auto grid min-h-[68px] w-[90%] max-w-[1150px] grid-cols-[1fr_auto] items-center gap-x-3 py-3 text-xs sm:grid-cols-[1fr_auto_1fr]">
         <p>
           &copy; {new Date().getFullYear()} Shawn.
         </p>

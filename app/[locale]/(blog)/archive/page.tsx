@@ -44,9 +44,9 @@ export default async function ArchivePage({ params }: { params: Promise<{ locale
   );
 
   return (
-    <div className="mx-auto max-w-2xl px-4 sm:px-6 py-12 sm:py-24">
-      <div className="mb-12 space-y-2">
-        <h1 className="text-sm font-medium tracking-tight text-foreground">
+    <div className="sky-column sky-archive">
+      <div className="sky-banner">
+        <h1>
           {t("title")}
         </h1>
         <p className="text-sm text-muted-foreground leading-relaxed">
@@ -60,7 +60,7 @@ export default async function ArchivePage({ params }: { params: Promise<{ locale
         <div className="space-y-10">
           {years.map((year) => (
             <div key={year}>
-              <h2 className="text-xl sm:text-2xl font-bold text-foreground/20 mb-4 sm:mb-6 tracking-tight">
+              <h2 className="sky-year">
                 {year}
               </h2>
               <div className="space-y-8">
@@ -76,9 +76,9 @@ export default async function ArchivePage({ params }: { params: Promise<{ locale
                           <Link
                             key={post.id}
                             href={`/posts/${post.slug}`}
-                            className="flex items-baseline gap-4 group"
+                            className="sky-row group"
                           >
-                            <time className="text-xs text-muted-foreground/60 w-10 shrink-0 tabular-nums">
+                            <time className="text-xs text-muted-foreground w-10 shrink-0 tabular-nums">
                               {formatDate(
                                 post.published_at || post.created_at,
                                 "MM-dd",

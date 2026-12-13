@@ -41,9 +41,9 @@ export default async function FriendsPage({ params }: { params: Promise<{ locale
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Friends" });
   return (
-    <div className="mx-auto max-w-2xl px-4 sm:px-6 py-12 sm:py-24">
-      <div className="mb-12 space-y-2">
-        <h1 className="text-sm font-medium tracking-tight text-foreground">
+    <div className="sky-column sky-friends">
+      <div className="sky-banner">
+        <h1>
           {t("title")}
         </h1>
         <p className="text-sm text-muted-foreground leading-relaxed">
@@ -58,13 +58,13 @@ export default async function FriendsPage({ params }: { params: Promise<{ locale
             href={friend.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-4 p-4 rounded-lg border border-border/40 hover:border-border hover:bg-muted/50 transition-colors"
+            className="sky-row"
           >
             <Image
               src={friend.avatar}
               alt={friend.name}
-              width={44}
-              height={44}
+              width={56}
+              height={56}
               className="rounded-full shrink-0 object-cover border border-border/60"
             />
             <div className="min-w-0">

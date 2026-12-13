@@ -2,6 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "highlight.js/styles/github.css";
+@import "./summer.css";
 
 /* ── 双主题：暖白（默认）+ 深炭蓝 ── */
 

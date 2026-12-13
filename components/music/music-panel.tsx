@@ -30,6 +30,7 @@ export function MusicPanel({
     currentTime,
     duration,
     toggle,
+    seek,
     next,
     prev,
     selectTrack,
@@ -46,10 +47,7 @@ export function MusicPanel({
     if (duration <= 0) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const fraction = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    const audioEl = document.querySelector("audio");
-    if (audioEl) {
-      audioEl.currentTime = fraction * duration;
-    }
+    seek(fraction);
   };
 
   if (!open) return null;
@@ -57,7 +55,7 @@ export function MusicPanel({
   return (
     <div
       className={cn(
-        "absolute right-0 top-full mt-2 z-50",
+        "sky-player absolute right-0 top-full mt-2 z-50",
         "w-72 rounded-xl border border-border bg-popover text-popover-foreground",
         "shadow-lg p-4",
         "animate-in fade-in slide-in-from-top-2 duration-150"

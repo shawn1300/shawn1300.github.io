@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
@@ -13,17 +14,16 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "About" });
   return (
-    <div className="mx-auto max-w-2xl px-4 sm:px-6 py-12 sm:py-24">
-      <div className="mb-12 space-y-2">
-        <h1 className="text-sm font-medium tracking-tight text-foreground">
+    <div className="sky-column sky-about">
+      <div className="sky-banner">
+        <h1>
           {t("title")}
         </h1>
       </div>
 
-      <div className="prose prose-sm max-w-none space-y-6 text-sm text-foreground/85 leading-relaxed">
-        <p>
-          {t("intro")}
-        </p>
+      <div className="sky-letter">
+        <Image src="/shawn.jpg" width={80} height={80} alt="Shawn" className="rounded-full" />
+        <h2>{t("intro")}</h2>
         <p>
           {t("paragraph1")}
         </p>

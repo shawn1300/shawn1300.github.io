@@ -88,6 +88,7 @@ export default async function AdminPostsPage({ params }: { params: Promise<{ loc
                     >
                       {post.title || t("untitled")}
                     </Link>
+                    <time className="block text-xs text-muted-foreground md:hidden">{formatDate(post.updated_at, "yyyy.MM.dd", locale)}</time>
                   </td>
                   <td className="px-4 py-3 hidden sm:table-cell">
                     <Badge

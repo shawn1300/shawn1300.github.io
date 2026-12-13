@@ -1,3 +1,4 @@
+import { Brand } from "@/components/layout/brand";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
@@ -26,12 +27,13 @@ export default async function BurnPage({ params }: { params: Promise<{ locale: L
 
   return (
     <ThemeProvider>
-      <main className="mx-auto flex min-h-dvh w-full max-w-xl items-center px-4 py-10 sm:px-6">
-        <Card className="w-full gap-0 py-0">
-          <CardHeader className="border-b border-border p-5 sm:p-7">
+      <main className="sky-access">
+        <Card className="border-0 shadow-none bg-transparent">
+          <Brand />
+          <CardHeader className="border-b border-border px-0 py-4">
             <h1 className="text-xl font-semibold tracking-tight">{t("title")}</h1>
           </CardHeader>
-          <CardContent className="p-5 sm:p-7">
+          <CardContent className="px-0 py-4">
             <BurnReader />
           </CardContent>
         </Card>

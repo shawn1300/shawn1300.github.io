@@ -63,6 +63,7 @@ export default async function AdminDiariesPage({ params }: { params: Promise<{ l
                     >
                       {d.title || t("untitled")}
                     </Link>
+                    <time className="block text-xs text-muted-foreground sm:hidden">{formatDate(d.created_at, "yyyy.MM.dd", locale)}</time>
                   </td>
                   <td className="px-4 py-3 text-muted-foreground hidden sm:table-cell">
                     {formatDate(d.created_at, undefined, locale)}

@@ -57,12 +57,13 @@ function DeviceCard({ device, locale, timeZone }: { device: EnvironmentLatestDev
   const details = Object.values(device.metrics).filter((metric) => metric.key !== primary?.key);
   return <article className={styles.deviceCard}>
     <div className={styles.readingHeading}><h3>{name}</h3><Status freshness={device.freshness} /></div>
-    <div className={styles.temperatureLine}>
-      <span className={styles.temperatureValue}>{number(primary?.value, locale)}</span>
-      <span className={styles.temperatureUnit}>{primary?.unit ?? ""}</span>
-    </div>
     <dl className={styles.readingDetails}>
-      {details.map((metric) => <div key={metric.key}><dt>{metricLabel(metric.key, t)}</dt><dd>{number(metric.value, locale)} {metric.unit}</dd></div>)}
+      {[primary, ...details].map(metric => metric && (
+        <div key={metric.key}>
+          <dt>{metricLabel(metric.key, t)}</dt>
+          <dd>{number(metric.value, locale)} <small>{metric.unit}</small></dd>
+        </div>
+      ))}
       <div className={styles.timeDetail}><dt>{t("lastUpdated")}</dt><dd>{primary ? <time dateTime={primary.sourceUpdatedAt}>{time(primary.sourceUpdatedAt, locale, timeZone)}</time> : "—"}</dd></div>
     </dl>
   </article>;
@@ -109,7 +110,7 @@ function EnvironmentChart({ metric, history, locale }: { metric: EnvironmentMetr
     : t("chartKeyboardHint");
   return <figure className={styles.chartSection}>
     <div className={styles.chartHeading}>
-      <figcaption id={titleId}>{metricLabel(metric, t)}</figcaption>
+      <figcaption id={titleId}>{metricLabel(metric, t)} <small>{unit}</small></figcaption>
       <div className={styles.legend}>{model.series.map((series) => <span key={series.id}><i style={{ "--series-color": `var(--chart-${series.styleIndex % 5 + 1})` } as CSSProperties} />{series.label}</span>)}</div>
     </div>
     <div className={styles.chartViewport}><div className={styles.chartStage}>
@@ -129,7 +130,7 @@ function EnvironmentChart({ metric, history, locale }: { metric: EnvironmentMetr
           className={styles.modularLine} style={{ stroke: `var(--chart-${series.styleIndex % 5 + 1})`, strokeDasharray: series.styleIndex % 2 ? "7 6" : undefined } as CSSProperties} />)}
         {selectedPoint && <><line className={styles.selectionGuide} x1={selectedPoint.x} x2={selectedPoint.x} y1="18" y2={model.height - 34} vectorEffect="non-scaling-stroke" /><circle className={styles.selectionPoint} cx={selectedPoint.x} cy={selectedPoint.y} r="5" vectorEffect="non-scaling-stroke" /></>}
       </svg>
-      <div className={styles.valueLabels} aria-hidden="true">{model.valueTicks.map((tick) => <span key={tick.value} style={{ top: `${tick.y / model.height * 100}%` }}>{number(tick.value, locale)}{unit}</span>)}</div>
+      <div className={styles.valueLabels} aria-hidden="true">{model.valueTicks.map((tick) => <span key={tick.value} style={{ top: `${tick.y / model.height * 100}%` }}>{number(tick.value, locale)}</span>)}</div>
       <div className={styles.timeLabels} aria-hidden="true">{model.timeTicks.map((tick) => <span key={tick.value} style={{ left: `${tick.x / model.width * 100}%` }}>{time(new Date(tick.value).toISOString(), locale, history.location.timezone, history.range)}</span>)}</div>
       {selectedPoint && selectedSeries && tooltipPlacement && <div
         className={styles.chartTooltip}
@@ -218,7 +219,7 @@ export function EnvironmentDashboard(props: Props) {
   };
 
   const chartMetrics = METRICS.filter((metric) => history?.series.some((series) => series.metric === metric));
-  return <main className={styles.page}>
+  return <main className={`sky-dashboard ${styles.page}`}>
     <header className={styles.header}>
       <div className={styles.topline}>
         <label className={styles.locationPicker}><span>{t("location")}</span><select value={location} disabled={loading} onChange={(event) => void loadLocation(event.target.value, true)}>
@@ -226,12 +227,15 @@ export function EnvironmentDashboard(props: Props) {
         </select></label>
         <div className={styles.controls}><LanguageSwitcher /><ThemeToggle /></div>
       </div>
-      <p className={styles.eyebrow}>{t(`copy.${copyKey}.eyebrow`)}</p>
-      <div className={styles.titleRow}><div><h1>{t(`copy.${copyKey}.title`)}</h1><p className={styles.subtitle}>{t(`copy.${copyKey}.subtitle`)}</p></div><Status freshness={latest?.freshness ?? "unavailable"} /></div>
+      <div className="sky-panorama sky-breeze">
+        <small>{t(`copy.${copyKey}.eyebrow`)}</small>
+        <h1>{t(`copy.${copyKey}.title`)}</h1>
+        <p>{t(`copy.${copyKey}.subtitle`)}</p>
+      </div>
     </header>
     {latestError && <p className={styles.notice} role="status">{t("requestFailed")}</p>}
     <section className={styles.currentSection}>
-      <div className={styles.sectionHeading}><h2>{t("currentConditions")}</h2><span>{t("autoRefresh")}</span></div>
+      <div className={styles.sectionHeading}><h2>{t("currentConditions")}</h2><Status freshness={latest?.freshness ?? "unavailable"} /><span>{t("autoRefresh")}</span></div>
       <div className={styles.deviceGrid}>{latest?.devices.map((device) => <DeviceCard key={device.slug} device={device} locale={locale} timeZone={timeZone} />)}</div>
       {latest?.comparison && <div className={styles.deltaRow}><span>{t("difference")}</span><dl><div><dt>{t("temperature")}</dt><dd>{number(latest.comparison.temperatureC, locale, true)} °C</dd></div><div><dt>{t("humidity")}</dt><dd>{number(latest.comparison.humidityPercent, locale, true)}%</dd></div></dl></div>}
       {Object.entries(latest?.airQuality ?? {}).map(([device, aqi]) => <article className={styles.referenceCard} key={device}><h3>{t("airQualityReference")}</h3><div><span>HJ 633—2026</span><strong>{aqi.china.value ?? "—"}</strong><small>{aqi.china.category ? t(`aqi_${aqi.china.category}`) : t("insufficientData")}</small></div><div><span>US EPA 2026 NowCast</span><strong>{aqi.unitedStates.value ?? "—"}</strong><small>{aqi.unitedStates.category ? t(`aqi_${aqi.unitedStates.category}`) : t("insufficientData")}</small></div><p>{t("sensorReferenceDisclaimer")}</p></article>)}

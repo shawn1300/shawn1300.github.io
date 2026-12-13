@@ -48,8 +48,10 @@ export default async function PostPage({ params }: PostPageProps) {
     notFound();
   }
 
+  const t = await getTranslations({ locale, namespace: "Post" });
   return (
-    <div className="mx-auto max-w-2xl px-4 sm:px-6 py-12 sm:py-24">
+    <div className="sky-column sky-reading">
+      <div className="sky-banner"><p>{t("title")}</p></div>
       <article>
         {locale !== "zh-CN" && post.translation_pending && (
           <TranslationPendingNotice />
@@ -71,7 +73,7 @@ export default async function PostPage({ params }: PostPageProps) {
 
           {/* Title */}
           <h1 className="text-2xl font-semibold tracking-tight text-foreground leading-tight">
-            {post.title}
+            {post.title.replace("---", " · ")}
           </h1>
 
           {/* Tags */}
@@ -88,7 +90,7 @@ export default async function PostPage({ params }: PostPageProps) {
 
         {/* Cover image */}
         {post.cover_image && (
-          <div className="mb-10 -mx-6 sm:mx-0">
+          <div className="mb-10">
             <img
               src={post.cover_image}
               alt={post.title}

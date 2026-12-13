@@ -1,3 +1,4 @@
+import { Brand } from "@/components/layout/brand";
 import type { Metadata } from "next";
 import { redirect } from "@/i18n/navigation";
 import { localePath, type Locale } from "@/i18n/routing";
@@ -14,10 +15,15 @@ export default async function AdminLoginPage({ params }: { params: Promise<{ loc
   if (session.status === "allowed") return redirect({ href: "/admin", locale });
 
   return (
-    <LoginForm
-      status={session.status}
-      factorId={session.status === "verify" ? session.factorId : undefined}
-      adminPath={localePath(locale, "/admin")}
-    />
+    <div className="sky-access sky-login">
+      <section>
+        <Brand />
+        <LoginForm
+          status={session.status}
+          factorId={session.status === "verify" ? session.factorId : undefined}
+          adminPath={localePath(locale, "/admin")}
+        />
+      </section>
+    </div>
   );
 }

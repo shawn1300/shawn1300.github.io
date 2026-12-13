@@ -1,24 +1,19 @@
 .page {
-  --environment-indoor: var(--chart-1);
-  --environment-outdoor: var(--chart-3);
-  width: min(100% - 2rem, 74rem);
+  --chart-1: #129ce0;
+  --chart-2: #9165de;
+  --environment-indoor: var(--sky-link);
+  --environment-outdoor: #a779e8;
+  width: min(89%,1170px);
   margin-inline: auto;
-  padding: clamp(1.25rem, 3vw, 2.5rem) 0 5rem;
+  padding-bottom: 5rem;
 }
-
-.header {
-  padding-bottom: clamp(2.75rem, 7vw, 6rem);
-}
-
+.header { padding-bottom: 10px; }
 .topline {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  min-height: 2.75rem;
-  margin-bottom: clamp(3rem, 9vw, 7rem);
+  min-height: clamp(57px,6vw,78px);
 }
-
 .locationMark {
   display: flex;
   align-items: baseline;
@@ -71,35 +66,6 @@
   height: 2.75rem;
 }
 
-.eyebrow {
-  margin-bottom: 1.25rem;
-}
-
-.titleRow {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 2rem;
-}
-
-.titleRow h1 {
-  max-width: 14ch;
-  font-size: clamp(2.8rem, 7.7vw, 6.75rem);
-  font-weight: 530;
-  letter-spacing: -0.062em;
-  line-height: 0.98;
-  text-wrap: balance;
-}
-
-.subtitle {
-  max-width: 43rem;
-  margin-top: 1.75rem;
-  color: var(--muted-foreground);
-  font-size: clamp(0.98rem, 1.4vw, 1.1rem);
-  line-height: 1.8;
-  text-wrap: pretty;
-}
-
 .status {
   display: inline-flex;
   align-items: center;
@@ -120,7 +86,7 @@
 }
 
 .status[data-state="fresh"] .statusDot {
-  background: var(--chart-2);
+  background: #17af87;
 }
 
 .status[data-state="delayed"] .statusDot {
@@ -153,8 +119,7 @@
 
 .sectionHeading h2,
 .historyHeader h2 {
-  font-size: 0.92rem;
-  font-weight: 620;
+  font: 500 24px var(--sky-song);
   letter-spacing: -0.01em;
 }
 
@@ -167,16 +132,12 @@
 
 .deviceGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  border-top: 1px solid var(--border);
-  border-left: 1px solid var(--border);
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  border-block: 1px solid var(--border);
 }
-.deviceCard {
-  min-width: 0;
-  padding: clamp(1.5rem, 4vw, 3rem);
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
+.deviceCard { min-width: 0; padding: 20px 3vw; }
+.deviceCard:only-child { grid-column: 1/-1; }
+.deviceCard + .deviceCard { border-left: 1px solid var(--border); }
 .referenceCard {
   display: grid;
   grid-template-columns: minmax(10rem, 1fr) repeat(auto-fit, minmax(10rem, 1fr));
@@ -216,50 +177,16 @@
   letter-spacing: -0.025em;
 }
 
-.temperatureLine {
-  display: flex;
-  align-items: flex-start;
-  margin: clamp(2.25rem, 6vw, 4.75rem) 0 clamp(2rem, 4vw, 3.25rem);
-  font-variant-numeric: tabular-nums;
-}
-
-.temperatureValue {
-  font-size: clamp(4.5rem, 11vw, 9.25rem);
-  font-weight: 470;
-  letter-spacing: -0.075em;
-  line-height: 0.75;
-}
-
-.temperatureUnit {
-  margin: 0.25rem 0 0 0.65rem;
-  color: var(--muted-foreground);
-  font-family: var(--font-geist-mono);
-  font-size: clamp(1rem, 2vw, 1.3rem);
-}
-
 .readingDetails {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,120px),1fr));
+  gap: 14px;
+  margin-top: 14px;
 }
-
-.readingDetails div {
-  display: grid;
-  gap: 0.3rem;
-}
-
-.readingDetails dt,
-.deltaRow dt {
-  color: var(--muted-foreground);
-  font-size: 0.76rem;
-}
-
-.readingDetails dd,
-.deltaRow dd {
-  font-size: 0.95rem;
-  font-variant-numeric: tabular-nums;
-}
-
+.readingDetails dt, .deltaRow dt { color: var(--muted-foreground); font-size: .76rem; }
+.readingDetails dd { font: clamp(24px,2.6vw,40px) Georgia,serif; }
+.readingDetails dd small { font-size: .52em; }
+.readingDetails .timeDetail dd { font: 13px var(--font-geist-mono); }
 .readingDetails .timeDetail {
   grid-column: 1 / -1;
   padding-top: 0.75rem;
@@ -270,8 +197,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
-  padding: 1.35rem 0;
+  gap: 1rem;
+  padding: 1rem 4%;
+  background: var(--muted);
 }
 
 .deltaRow > span {
@@ -294,12 +222,12 @@
 }
 
 .historySection {
-  margin-top: clamp(3.5rem, 8vw, 7rem);
+  margin-top: 1.25rem;
 }
 
 .historyHeader {
   align-items: center;
-  padding: 1.25rem 0 2.5rem;
+  padding: .85rem 0 1.2rem;
 }
 
 .historyHeader p {
@@ -307,28 +235,18 @@
   text-transform: none;
 }
 
-.rangeControl {
-  display: inline-flex;
-  padding: 0.2rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--card);
-}
-
+.rangeControl { display: flex; gap: 6px; }
 .rangeControl button {
-  min-width: 5.5rem;
-  min-height: 2.75rem;
-  padding: 0 1rem;
-  border-radius: 999px;
+  min-height: 2.25rem;
+  padding: 0 .5rem;
+  border-bottom: 2px solid transparent;
   color: var(--muted-foreground);
-  font-size: 0.8rem;
-  font-weight: 570;
-  transition: background-color 160ms ease, color 160ms ease;
+  font-size: .8rem;
+  white-space: nowrap;
 }
-
 .rangeControl button[aria-pressed="true"] {
-  background: var(--foreground);
-  color: var(--background);
+  border-color: var(--sky-mark);
+  color: var(--sky-link);
 }
 
 .rangeControl button:focus-visible,
@@ -338,6 +256,9 @@
 }
 
 .charts {
+  display: grid;
+  gap: 0 32px;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,420px),1fr));
   transition: opacity 160ms ease;
 }
 
@@ -353,7 +274,7 @@
 }
 
 .chartSection {
-  padding: clamp(1.75rem, 4vw, 3rem) 0 clamp(2.5rem, 6vw, 5rem);
+  padding: 18px 0 24px;
   border-top: 1px solid var(--border);
 }
 
@@ -366,7 +287,7 @@
 }
 
 .chartHeading figcaption {
-  font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+  font-size: 1rem;
   font-weight: 590;
   letter-spacing: -0.03em;
 }
@@ -405,14 +326,15 @@
 
 .chartViewport {
   width: 100%;
+  padding-inline-start: 30px;
   overflow: hidden;
 }
 
 .chartStage {
   position: relative;
   width: 100%;
-  min-width: 42rem;
-  height: clamp(15rem, 30vw, 21rem);
+  min-width: 0;
+  height: clamp(13rem, 18vw, 17rem);
 }
 
 .chartStage svg {
@@ -548,34 +470,20 @@
 }
 
 @media (max-width: 720px) {
-  .page {
-    width: min(100% - 1.25rem, 74rem);
-    padding-top: 0.75rem;
-  }
-
-  .topline {
-    margin-bottom: 4rem;
-  }
-
-  .titleRow {
-    grid-template-columns: 1fr;
-  }
-
-  .titleRow > .status {
-    justify-self: start;
-  }
-
-  .sectionHeading {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 0.35rem;
-  }
-
+  .sectionHeading { align-items: center; flex-wrap: wrap; gap: 4px; }
+  .sectionHeading span { font-size: 10px; letter-spacing: normal; }
+  .sectionHeading h2 { font-size: 16px; }
+  .deviceCard { padding: 12px 2vw; }
+  .readingDetails { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
+  .readingDetails dd { font-size: clamp(17px,5vw,23px); }
+  .readingDetails dt, .readingDetails .timeDetail dd { font-size: 10px; }
+  .readingHeading { gap: 4px; flex-wrap: wrap; }
+  .readingHeading h3, .readingHeading .status { font-size: 12px; }
   .readingsGrid {
     grid-template-columns: 1fr;
   }
 
-  .deviceGrid { grid-template-columns: 1fr; }
+
   .referenceCard { grid-template-columns: 1fr 1fr; }
   .referenceCard h3 { grid-column: 1 / -1; }
 
@@ -589,30 +497,19 @@
     padding-left: 0;
   }
 
-  .temperatureValue {
-    font-size: clamp(5.25rem, 26vw, 7.5rem);
-  }
 
-  .deltaRow,
-  .historyHeader,
-  .chartHeading {
-    align-items: flex-start;
-    flex-direction: column;
-  }
 
-  .deltaRow dl {
-    width: 100%;
-    justify-content: space-between;
-  }
+  .deltaRow, .historyHeader, .chartHeading { flex-wrap: wrap; gap: 8px; }
+  .historyHeader h2 { font-size: 19px; }
+  .historyHeader p { font-size: 10px; letter-spacing: normal; }
+  .readingDetails dd { overflow-wrap: anywhere; }
+  .legend { gap: 10px; font-size: 11px; }
+  .legend i { width: 16px; }
+  .historySection { margin-top: 4px; }
 
-  .rangeControl {
-    width: 100%;
-  }
-
-  .rangeControl button {
-    flex: 1;
-  }
-
+  .deltaRow dl { gap: 10px; }
+  .deltaRow dl div { gap: 4px; }
+  .deltaRow, .deltaRow dl dt { font-size: 11px; }
   .chartViewport {
     overflow: visible;
   }
@@ -624,7 +521,7 @@
 
   .valueLabels span,
   .timeLabels span {
-    font-size: 17px;
+    font-size: 10px;
   }
 
 }

@@ -10,7 +10,15 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { TRACKS } from "./tracks";
+import { TRACKS as playlist } from "./tracks";
+
+// Encode the filename, including commas and ampersands, without escaping the path separators.
+const mediaPath = (path: string) => path.split("/").map(encodeURIComponent).join("/");
+const TRACKS = playlist.map(track => ({
+  ...track,
+  src: mediaPath(track.src),
+  coverUrl: track.coverUrl && mediaPath(track.coverUrl),
+}));
 
 // ── Types ──
 
@@ -33,6 +41,7 @@ type MusicActions = {
   play: () => void;
   pause: () => void;
   toggle: () => void;
+  seek: (fraction: number) => void;
   next: () => void;
   prev: () => void;
   selectTrack: (index: number) => void;
@@ -162,8 +171,8 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     const audio = audioRef.current;
     if (!audio) return;
     const track = TRACKS[state.currentTrackIndex];
-    const encodedSrc = encodeURI(track.src);
-    if (audio.src !== encodedSrc && !audio.src.endsWith(encodeURI(track.src))) {
+    const encodedSrc = track.src;
+    if (!audio.src.endsWith(encodedSrc)) {
       audio.src = encodedSrc;
       audio.load();
     }
@@ -177,7 +186,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     // load track on first play if not loaded
     if (!audio.src || audio.src === window.location.origin + "/") {
       const track = TRACKS[state.currentTrackIndex];
-      audio.src = encodeURI(track.src);
+      audio.src = track.src;
       audio.load();
     }
     audio.play().catch((err) => {
@@ -235,6 +244,10 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   const value: MusicContextValue = {
     ...state,
     tracks: TRACKS,
+    seek(fraction) {
+      const audio = audioRef.current;
+      if (audio && Number.isFinite(audio.duration)) audio.currentTime = fraction * audio.duration;
+    },
     play,
     pause,
     toggle,

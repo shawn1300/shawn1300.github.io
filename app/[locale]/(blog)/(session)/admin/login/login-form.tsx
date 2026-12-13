@@ -83,7 +83,7 @@ export function LoginForm({ status, factorId, adminPath }: Props) {
   }
 
   return (
-    <div className="mx-auto flex min-h-[70dvh] w-full max-w-sm flex-col justify-center gap-5 px-5 py-10">
+    <div className="flex w-full flex-col gap-5">
       <div className="space-y-2">
         <h1 className="text-xl font-semibold">{isPassword ? t("title") : mfa("title")}</h1>
         {!isPassword && <p className="text-sm leading-relaxed text-muted-foreground">{mfa(status)}</p>}

@@ -20,12 +20,12 @@
   },
   "Navigation": {
     "home": "ホーム",
-    "categories": "カテゴリー",
-    "archive": "アーカイブ",
+    "categories": "分類",
+    "archive": "月別",
     "diaries": "日記",
-    "gallery": "ギャラリー",
+    "gallery": "写真",
     "friends": "リンク",
-    "about": "このブログについて",
+    "about": "紹介",
     "admin": "管理画面",
     "search": "検索",
     "menu": "メニュー",
@@ -60,6 +60,7 @@
     "notFound": "日記が見つかりません"
   },
   "Post": {
+    "title": "記事",
     "notFound": "記事が見つかりません"
   },
   "About": {

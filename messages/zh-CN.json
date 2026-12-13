@@ -60,6 +60,7 @@
     "notFound": "日记未找到"
   },
   "Post": {
+    "title": "文章",
     "notFound": "文章未找到"
   },
   "About": {

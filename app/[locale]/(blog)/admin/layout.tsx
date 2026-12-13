@@ -19,11 +19,11 @@ export default async function AdminLayout({ params, children }: Props & { childr
   if (!isLocale(locale)) notFound();
   await requireAdminPage(locale);
   return (
-    <div className="flex min-h-screen flex-col md:flex-row">
+    <div className="sky-admin flex min-h-screen flex-col md:flex-row">
       <AdminSidebar />
-      <main className="min-w-0 flex-1 p-4 md:p-8">
-        <div className="mx-auto max-w-4xl">{children}</div>
-      </main>
+      <div className="sky-workspace min-w-0 flex-1">
+        <div className="sky-admin-body">{children}</div>
+      </div>
     </div>
   );
 }

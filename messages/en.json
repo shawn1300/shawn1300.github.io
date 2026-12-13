@@ -60,6 +60,7 @@
     "notFound": "Diary entry not found"
   },
   "Post": {
+    "title": "Article",
     "notFound": "Post not found"
   },
   "About": {

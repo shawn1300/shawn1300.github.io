@@ -40,8 +40,10 @@ export default async function DiaryPage({ params }: DiaryPageProps) {
     notFound();
   }
 
+  const nav = await getTranslations({ locale, namespace: "Navigation" });
   return (
-    <div className="mx-auto max-w-2xl px-4 sm:px-6 py-12 sm:py-24">
+    <div className="sky-column sky-reading sky-diary">
+      <div className="sky-banner"><p>{nav("diaries")}</p></div>
       <article>
         {locale !== "zh-CN" && diary.translation_pending && (
           <TranslationPendingNotice />

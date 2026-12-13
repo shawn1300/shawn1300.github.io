@@ -320,17 +320,20 @@ export function StatusDashboard({ initialSnapshot, initialError }: Props) {
   }, [snapshot.nodes]);
 
   return (
-    <main className={styles.page}>
+    <main className={`sky-dashboard ${styles.page}`}>
       <header className={styles.topbar}>
-        <Link className={styles.brand} href="/">{t("brand")}</Link>
+        <Link className={styles.brand} href="/" aria-label={t("brand")}><em>Shawn</em>　/　STATUS</Link>
         <div className={styles.headerActions}>
-          <span className={styles.refreshNote}><i aria-hidden="true" />{t("autoRefresh")}</span>
           <div className={styles.controls}>
             <LanguageSwitcher />
             <ThemeToggle />
           </div>
         </div>
       </header>
+      <div className="sky-panorama sky-observatory">
+        <h1>{t("title")}</h1>
+        <p>{t("autoRefresh")}</p>
+      </div>
 
       <section className={styles.summary} aria-label={t("summary")}>
         <div><span>{t("currentTime")}</span><strong>{clock ?? "—"}</strong></div>

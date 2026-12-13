@@ -33,32 +33,27 @@ export default async function HomePage({
   const categoryName =
     category && categories.find((c) => c.slug === category)?.name;
 
+  const siteName = common("siteName");
+  const wordmark = locale === "en" ? "Shawn's" : "Shawn";
   return (
-    <div className="mx-auto max-w-2xl px-4 sm:px-6 py-12 sm:py-24">
-      {/* Page header */}
-      <div className="mb-12 space-y-2">
-        <h1 className="text-sm font-medium tracking-tight text-foreground">
-          {categoryName
-            ? t("categoryTitle", { name: categoryName })
-            : common("siteName")}
-        </h1>
-        <p className="text-sm text-muted-foreground leading-relaxed">
-          {category
-            ? posts.length > 0
-              ? t("categoryHasPosts", { name: categoryName ?? "" })
-              : t("categoryEmpty")
-            : common("siteDescription")}
-        </p>
+    <div className="sky-home">
+      <div className="sky-scene">
+        <div className="sky-intro">
+          <h1>
+            {categoryName ? t("categoryTitle", { name: categoryName }) : (
+              <><em>{wordmark}</em>{siteName.slice(wordmark.length)}</>
+            )}
+          </h1>
+          <p>
+            {category
+              ? posts.length > 0
+                ? t("categoryHasPosts", { name: categoryName ?? "" })
+                : t("categoryEmpty")
+              : common("siteDescription")}
+          </p>
+        </div>
       </div>
-
-      {/* Post list */}
-      {posts.length > 0 ? (
-        <PostList posts={posts} locale={locale} />
-      ) : category ? (
-        <p className="text-sm text-muted-foreground">
-          {t("browseOtherCategories")}
-        </p>
-      ) : null}
+      <PostList posts={posts} locale={locale} emptyMessage={category ? t("browseOtherCategories") : ""} />
     </div>
   );
 }

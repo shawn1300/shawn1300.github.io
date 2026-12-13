@@ -1,5 +1,8 @@
 "use client";
 
+import { LanguageSwitcher } from "@/components/language-switcher";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { Brand } from "@/components/layout/brand";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { Separator } from "@/components/ui/separator";
@@ -41,10 +44,10 @@ export function AdminSidebar() {
       {/* 移动端：顶部横向导航 */}
       <div className="md:hidden border-b border-border bg-background">
         <div className="flex items-center justify-between px-4 pt-3">
-          <span className="text-sm font-semibold text-foreground">
-            CMS
-          </span>
-          <div className="flex items-center gap-1">
+          <Brand />
+          <div className="flex flex-wrap items-center justify-end gap-1">
+            <LanguageSwitcher />
+            <ThemeToggle />
             <Link
               href="/"
               target="_blank"
@@ -78,16 +81,11 @@ export function AdminSidebar() {
         </nav>
       </div>
 
-      {/* 桌面端：左侧固定侧栏（sticky 在博客 Header 下方，滚动时始终可见） */}
-      <aside className="hidden md:flex w-56 border-r border-border bg-muted flex-col sticky top-14 h-[calc(100vh-3.5rem)] overflow-y-auto shrink-0">
+      {/* 桌面端：左侧固定侧栏（滚动时始终可见） */}
+      <aside className="hidden md:flex w-56 border-r border-border bg-muted flex-col sticky top-0 h-dvh overflow-y-auto shrink-0">
         <div className="px-5 py-4">
-          <Link
-            href="/admin"
-            className="text-sm font-semibold tracking-tight text-foreground hover:text-muted-foreground transition-colors"
-          >
-            CMS
-          </Link>
-          <p className="text-[11px] text-muted-foreground mt-0.5">{t("dashboard")}</p>
+          <Brand />
+          <div className="mt-3 flex items-center gap-2"><LanguageSwitcher /><ThemeToggle /></div>
         </div>
 
         <Separator className="bg-border/40" />
@@ -100,7 +98,7 @@ export function AdminSidebar() {
               className={cn(
                 "block px-3 py-2 rounded-md text-sm transition-colors",
                 isItemActive(item)
-                  ? "bg-muted text-foreground"
+                  ? "bg-accent text-primary"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted"
               )}
             >
