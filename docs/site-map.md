@@ -1,6 +1,6 @@
 # Shawn 的博客 · 页面与维护地图
 
-更新于 2026-12-13。以此版本地项目为准，包含 **29 个页面模板、25 个 API 路径**，另列兼容跳转、静态工具和系统文件。动态文章、日记和多语言副本不重复计数。正式站点为 [shawn1300.cc.cd](https://shawn1300.cc.cd)。
+更新于 2026-12-16。以此版本地项目为准，包含 **30 个页面模板、26 个 API 路径**，另列兼容跳转、静态工具和系统文件。动态文章、日记和多语言副本不重复计数。正式站点为 [shawn1300.cc.cd](https://shawn1300.cc.cd)。
 
 [常改位置](#常改位置) · [前台内容](#前台内容) · [后台与登录](#后台与登录) · [独立页面](#独立页面) · [其他入口](#其他入口) · [接口索引](#接口索引) · [数据与配置](#数据与配置) · [新增页面](#新增页面) · [发布前核对](#发布前核对)
 
@@ -11,9 +11,9 @@
 | 想改什么 | 先打开 | 还要检查 |
 | --- | --- | --- |
 | 顶部栏目、顺序、手机导航 | [header.tsx](../components/layout/header.tsx) 的 `navItems` | 桌面和手机共用栏目数据。文案在 `messages/*.json → Navigation`。 |
-| 页脚平台、图标、排列 | [footer.tsx](../components/layout/footer.tsx) | 左侧当前年份与 Shawn，中央座右铭，右侧 [Bilibili](https://space.bilibili.com/4790056) 和 [GitHub](https://github.com/shawn1300)。桌面有文字，手机点图标。 |
+| 页脚平台、图标、排列 | [footer.tsx](../components/layout/footer.tsx) | 左侧当前年份与 Shawn，中央座右铭，右侧有阅后即焚入口、[Bilibili](https://space.bilibili.com/4790056) 和 [GitHub](https://github.com/shawn1300)。桌面有文字，手机点图标。 |
 | 页脚座右铭 | [简中](../messages/zh-CN.json)、[英文](../messages/en.json)、[日文](../messages/ja.json) 的 `Footer.motto` | 中文和日文当前均为「もう、何も怖くない！」。修改一份语言文件只影响该语言。 |
-| 哪些页面有页头、页脚 | [博客共享布局](../app/%5Blocale%5D/%28blog%29/layout.tsx) | 前台、登录及普通后台共用页脚。登录与后台显示各自的站点入口。环境、状态、领取消息、实验阅读和纪念卡各自独立。请勿在每个内容页重复挂载。 |
+| 哪些页面有页头、页脚 | [博客共享布局](../app/%5Blocale%5D/%28blog%29/layout.tsx) | 前台、登录及普通后台共用页脚。登录与后台显示各自的站点入口。环境、状态、阅后即焚、实验阅读和纪念卡各自独立。请勿在每个内容页重复挂载。 |
 | 头像、标签页图标 | [站主头像](../public/shawn.jpg)、[站点图标](../app/icon.png) | 埃舍尔《瀑布》是页头头像。默认使用 `app/icon.png`。主题提供器按页面切换白天猫咪、夜间月猫和日记风铃。 |
 | 夏日插画、版式与移动适配 | [summer.css](../app/summer.css)、[插画和图标](../public/summer/) | 首页用 station 和 twilight，日记用 window，环境和服务器分别用 breeze 和 observatory。首页按 `---` 分出系列名，封面保留在文章详情页。 |
 | 排版、亮暗色、字体 | [globals.css](../app/globals.css)、[根布局](../app/%5Blocale%5D/layout.tsx) | 根布局负责字体、语言、元数据、视口。仪表盘与纪念页还各有局部 CSS。 |
@@ -42,7 +42,7 @@ app/
 │  │  └─ 其他内容页           首页、文章、日记、相册等
 │  ├─ (environment)/         环境与场所
 │  ├─ (status)/              服务器监控
-│  ├─ (burn)/                持链接领取
+│  ├─ (burn)/                公开创建与持链接领取
 │  ├─ (labs)/                独立实验阅读
 │  └─ (celebration)/         生日贺卡与旧链接
 ├─ api/                      HTTP 接口
@@ -83,20 +83,21 @@ app/
 | `/admin/gallery` | 相册管理 | 读取、上传、删除图片。 | 调用 `/api/gallery`。修改会写入 GitHub 仓库，详见下文。 | [源码](../app/%5Blocale%5D/%28blog%29/admin/gallery/page.tsx) |
 | `/admin/comments` | 评论管理 | 查看评论、打开原文、删除评论。 | `/api/admin-comments` 供管理列表使用，删除走 `/api/comments`。 | [源码](../app/%5Blocale%5D/%28blog%29/admin/comments/page.tsx) |
 | `/admin/translations` | 自动翻译 | 查看语言进度、待处理项、失败原因，手动同步和重试。 | `app/api/admin/translations/` 与 `lib/i18n/`。 | [源码](../app/%5Blocale%5D/%28blog%29/admin/translations/page.tsx) |
-| `/admin/labs` | Cisco Lab | 展示三份实验资料、题库版本提示和 ENARSI 替换入口。 | 同目录 `replace-lab.tsx` 与 `lib/labs.ts`。 | [源码](../app/%5Blocale%5D/%28blog%29/admin/labs/page.tsx) |
+| `/admin/labs` | Cisco Lab | 展示三份实验资料和题库版本提示，仅供阅读。 | `lib/labs.ts`。 | [源码](../app/%5Blocale%5D/%28blog%29/admin/labs/page.tsx) |
 | `/admin/labs/[slug]` | 实验阅读 | `encor` 题目解析、`guide` 通用解法、`enarsi` 题目解析。 | 独立 `(labs)` 布局，单独检查站主身份。同目录 `lab-viewer.tsx` 管理载入和进度。 | [源码](../app/%5Blocale%5D/%28labs%29/admin/labs/%5Bslug%5D/page.tsx) |
-| `/admin/burn` | 创建阅后即焚 | 站主创建仅可领取一次的纯文本链接，可选 1 小时、24 小时、7 天。 | 同目录 `burn-form.tsx`、`lib/burn/`。正文上限 16 KiB。 | [源码](../app/%5Blocale%5D/%28blog%29/admin/burn/page.tsx) |
+| `/admin/html` | HTML 预览 | 上传、预览、手动删除，站主二次验证后可用。 | 同目录 `html-library.tsx`、`lib/html-preview.ts`。 | [源码](../app/%5Blocale%5D/%28blog%29/admin/html/page.tsx) |
+| `/admin/burn` | 创建阅后即焚 | 站主创建仅可领取一次的纯文本链接，可选 1 小时、24 小时、7 天。 | `components/burn/burn-form.tsx`、`lib/burn/`。正文上限 16 KiB。 | [源码](../app/%5Blocale%5D/%28blog%29/admin/burn/page.tsx) |
 
 ## 独立页面
 
-这些页面不套用博客页脚。环境、服务器和纪念页可直接通过路径打开。阅后即焚另需有效的完整分享链接。
+这些页面不套用博客页脚。环境、服务器和纪念页可直接通过路径打开。领取消息时需完整分享链接。
 
 | 网址 | 页面 | 功能 | 关联文件与注意事项 | 入口 |
 | --- | --- | --- | --- | --- |
 | `/environment` | 家中环境 | 公开只读，默认场所 `home`。比较室内外温湿度、电量、最新时间和差值。 | 同目录 `environment-page-content.tsx` 负责首屏数据，`environment-dashboard.tsx` 负责交互，样式在 `environment.module.css`。 | [源码](../app/%5Blocale%5D/%28environment%29/environment/page.tsx) |
 | `/environment/[location]` | 其他场所 | 公开只读，例如 `/environment/dormitory`。按设备能力显示温湿度、CO₂、PM2.5、空气质量与通风参考。 | 和家中环境共用仪表盘。`config/environment.ts` 维护配置，`lib/environment/v2/metrics.ts` 定义指标和场所标识格式。 | [源码](../app/%5Blocale%5D/%28environment%29/environment/%5Blocation%5D/page.tsx) |
 | `/status` | 服务器状态 | 公开只读，汇总在线数、地区、流量、CPU、内存、磁盘与运行时长，可筛选节点。 | 同目录 `status-dashboard.tsx`、`status.module.css` 和 `lib/status/`。 | [源码](../app/%5Blocale%5D/%28status%29/status/page.tsx) |
-| `/burn` | 领取阅后即焚 | 持完整链接者免登录，确认领取才尝试读取。单独访问路径不包含消息。 | 同目录 `burn-reader.tsx`、`lib/burn/protocol.ts`、`crypto.ts`。与站主创建页分开。 | [源码](../app/%5Blocale%5D/%28burn%29/burn/page.tsx) |
+| `/burn` | 阅后即焚 | 直接访问可免登录创建，持完整链接者确认后领取。 | 同目录 `burn-reader.tsx`、`lib/burn/protocol.ts`、`crypto.ts`。与站主创建页共用表单。 | [源码](../app/%5Blocale%5D/%28burn%29/burn/page.tsx) |
 | `/mom50ome` | 生日纪念页 | 独立贺卡、动画、烟花及分享图，不显示在主导航。 | 同目录 `content.ts`、`birthday-card.tsx`、`fireworks-canvas.tsx`、`page.module.css`、`opengraph-image.tsx`。 | [源码](../app/%5Blocale%5D/%28celebration%29/mom50ome/page.tsx) |
 
 ## 其他入口
@@ -128,8 +129,9 @@ app/
 | `/api/admin/translations/status` | GET | 站主 | 查看运行记录、译文状态和待处理数量。 | [源码](../app/api/admin/translations/status/route.ts) |
 | `/api/admin/translations/sync` | POST | 站主 | 发起手动增量同步。 | [源码](../app/api/admin/translations/sync/route.ts) |
 | `/api/admin/translations/retry` | POST | 站主 | 重新处理失败项。 | [源码](../app/api/admin/translations/retry/route.ts) |
-| `/api/admin/labs/[slug]` | GET · POST | 站主 | 获取实验文档。仅 `enarsi` 支持申请替换文件的签名上传。 | [源码](../app/api/admin/labs/%5Bslug%5D/route.ts) |
-| `/api/burn/create` | POST | 站主 | 接收加密后的消息和有效期，调用 `create_burn_message`。 | [源码](../app/api/burn/create/route.ts) |
+| `/api/admin/labs/[slug]` | GET | 站主 | 获取实验文档。 | [源码](../app/api/admin/labs/%5Bslug%5D/route.ts) |
+| `/api/admin/html` | GET · POST · DELETE | 站主 | 读取预览文件、申请上传签名、删除指定文件。 | [源码](../app/api/admin/html/route.ts) |
+| `/api/burn/create` | POST | 公开 | 接收密文和有效期。访客按 IP 每 10 分钟最多 5 条，后台创建仍校验站主与二次验证。 | [源码](../app/api/burn/create/route.ts) |
 | `/api/burn/read` | POST | 持有效领取凭据者 | 调用 `claim_burn_message` 一次性领取密文。 | [源码](../app/api/burn/read/route.ts) |
 | `/api/status` | GET | 公开 | 返回筛选后的 Komari 节点快照。 | [源码](../app/api/status/route.ts) |
 | `/api/environment/v2/locations` | GET | 公开 | 列出可用场所及显示信息。 | [源码](../app/api/environment/v2/locations/route.ts) |
@@ -159,7 +161,8 @@ app/
 ### 站主身份与私有功能
 
 - **后台访问**。登录页根据 [会话检查](../lib/supabase/authenticated-admin.ts) 和 [身份判断](../lib/supabase/admin-access.ts) 决定显示密码、首次绑定或动态码验证。变量 `BURN_OWNER_USER_ID` 也用于整个后台的站主判断。通过条件包含站主账号、已验证 TOTP 因子和 `aal2` 会话。
-- **实验资料**。题库在 Supabase 私有桶 `admin-labs`，以 `encor.bin`、`guide.bin`、`enarsi.bin` 存放。替换 ENARSI 前保留旧文件，再从后台上传完整 HTML，当前上限 32 MiB。进度按实验 slug 和文件摘要保存在当前浏览器，换版本后旧进度不会直接套用。相关逻辑见 [实验配置](../lib/labs.ts) 和 [实验文档处理](../lib/lab-document.ts)。
+- **实验资料**。题库在 Supabase 私有桶 `admin-labs`，以 `encor.bin`、`guide.bin`、`enarsi.bin` 存放。进度按实验 slug 和文件摘要保存在当前浏览器，换版本后旧进度不会直接套用。相关逻辑见 [实验配置](../lib/labs.ts) 和 [实验文档处理](../lib/lab-document.ts)。
+- **HTML 预览**。单个 UTF-8 HTML 文件上限 32 MiB，单独保存在私有桶的 `html-preview/` 下。同名文件分开保存，手动删除。预览使用沙箱，默认禁用脚本，图片与样式需内嵌。
 - **阅后即焚**。创建页在浏览器加密，服务器接收密文。领取链接的片段包含必要凭据，分享时需要完整链接。打开页面和点击领取是两步，领取成功后链接失效。调整有效期或大小时同时检查 [协议](../lib/burn/protocol.ts)、[数据库迁移](../supabase/migrations/20261127155328_burn_messages.sql) 与界面文案。
 - **服务端与浏览器**。[client.ts](../lib/supabase/client.ts) 用于浏览器，[server.ts](../lib/supabase/server.ts) 提供服务端请求客户端和管理客户端，[static.ts](../lib/supabase/static.ts) 用于可缓存的公开查询。后台页面检查和写接口检查都要保留。隐藏导航和 `noindex` 不会限制直接访问。
 

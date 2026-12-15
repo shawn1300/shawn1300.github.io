@@ -140,11 +140,17 @@ supabase/migrations/005_i18n_translations.sql
 
 ## 阅后即焚
 
-在后台侧栏打开「阅后即焚」，创建带有效期的一次性纯文本链接。收件人无需登录，点击「查看并销毁」后才能看到正文。正文由浏览器加密和解密，Supabase 保存密文。
+从博客页脚进入 `/burn`，任何人都能创建一次性纯文本链接，每个 IP 每 10 分钟最多 5 条。站主可通过二次验证后在 `/admin/burn` 创建，不占访客额度。收件人无需登录，点击「查看并销毁」后才能看到正文。正文由浏览器加密和解密，Supabase 保存密文。
 
 1. 在 Supabase 应用 `supabase/migrations/20261127155328_burn_messages.sql`。
 2. 在 Supabase 后台的 Authentication → Users 找到站主账号的 User UID，将它设为服务端环境变量 `BURN_OWNER_USER_ID`。本地用 `.env.local`，Vercel 部署用项目环境变量。
 3. 使用现有的 `CRON_SECRET` 启用 Vercel 每日清理。消息到期后立即不可领取，清理任务随后删除已过期的密文。
+
+访客额度由服务端使用 Vercel 提供的 IP 和时间窗口计算 HMAC。每次创建同时写入一个短期占位记录和一条密文，复用现有主键约束和过期清理任务。非 Vercel 环境共享额度。
+
+## 私有 HTML 预览
+
+站主完成二次验证后，从后台侧栏打开 `/admin/html`。上传独立的 UTF-8 HTML 文件（最大 32 MiB），文件保存在私有桶 `admin-labs` 的 `html-preview/` 目录，保留至手动删除。预览默认禁用脚本，仅对可信文件手动启用。外部依赖需要提前内嵌。Cisco Lab 仅保留题库阅读和练习进度。
 
 ## 部署
 

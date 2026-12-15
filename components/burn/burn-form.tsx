@@ -10,9 +10,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { encryptBurnMessage } from "@/lib/burn/crypto";
 import { BURN_EXPIRIES, MAX_MESSAGE_BYTES, isBurnExpiry, type BurnExpiry } from "@/lib/burn/protocol";
 
-type CreateError = "invalidSize" | "httpsRequired" | "signInRequired" | "forbidden" | "unconfigured" | "createError";
+type CreateError = "limited" | "invalidSize" | "httpsRequired" | "signInRequired" | "forbidden" | "unconfigured" | "createError";
 
-export function BurnForm({ readPath }: { readPath: string }) {
+export function BurnForm({ readPath, owner = false }: { readPath: string; owner?: boolean }) {
   const t = useTranslations("Burn");
   const format = useFormatter();
   const linkField = useRef<HTMLInputElement>(null);
@@ -45,11 +45,14 @@ export function BurnForm({ readPath }: { readPath: string }) {
       const response = await fetch("/api/burn/create", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...envelope, expiry }),
+        body: JSON.stringify({ ...envelope, expiry, owner }),
       });
       const body = await response.json();
 
       switch (body.code) {
+        case "RATE_LIMITED":
+          setError("limited");
+          return;
         case "SIGN_IN_REQUIRED":
           setError("signInRequired");
           return;
@@ -89,7 +92,7 @@ export function BurnForm({ readPath }: { readPath: string }) {
 
   if (result) {
     return (
-      <Card>
+      <Card className="min-w-0">
         <CardContent className="space-y-4 p-5 sm:p-6">
           <div className="space-y-1">
             <h2 className="text-base font-semibold">{t("linkReady")}</h2>
@@ -109,7 +112,7 @@ export function BurnForm({ readPath }: { readPath: string }) {
   }
 
   return (
-    <Card>
+    <Card className="min-w-0">
       <CardContent className="p-5 sm:p-6">
         <form className="space-y-5" onSubmit={createMessage}>
           <div className="space-y-2">

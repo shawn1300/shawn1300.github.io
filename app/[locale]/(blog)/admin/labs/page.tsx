@@ -5,7 +5,6 @@ import type { Locale } from "@/i18n/routing";
 import { bucket, enarsiPath, labSlugs } from "@/lib/labs";
 import { requireAdminPage } from "@/lib/supabase/authenticated-admin";
 import { createAdminSupabase } from "@/lib/supabase/server";
-import { ReplaceLab } from "./replace-lab";
 
 export default async function LabsPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
@@ -38,7 +37,6 @@ export default async function LabsPage({ params }: { params: Promise<{ locale: L
           );
         })}
       </div>
-      <ReplaceLab />
     </section>
   );
 }

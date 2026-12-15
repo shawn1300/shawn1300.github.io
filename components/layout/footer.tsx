@@ -1,9 +1,11 @@
 "use client";
 
+import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 
 export function Footer() {
   const t = useTranslations("Footer");
+  const burn = useTranslations("Burn");
   return (
     <footer className="border-t border-border/60 text-muted-foreground">
       <div className="mx-auto grid min-h-[68px] w-[90%] max-w-[1150px] grid-cols-[1fr_auto] items-center gap-x-3 py-3 text-xs sm:grid-cols-[1fr_auto_1fr]">
@@ -14,6 +16,7 @@ export function Footer() {
           {t("motto")}
         </p>
         <div className="col-start-2 row-start-1 flex items-center justify-self-end gap-1 sm:col-start-3">
+          <Link href="/burn" className="px-2 py-3 hover:text-foreground">{burn("title")}</Link>
           <a
             href="https://space.bilibili.com/4790056"
             target="_blank"

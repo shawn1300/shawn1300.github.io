@@ -22,6 +22,7 @@ const navItems = [
   { href: "/admin/comments", label: "comments" },
   { href: "/admin/translations", label: "translations" },
   { href: "/admin/labs", label: "labs" },
+  { href: "/admin/html", label: "html" },
   { href: "/admin/burn", label: "burn", exact: true },
 ];
 

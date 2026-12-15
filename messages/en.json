@@ -178,7 +178,8 @@
       "burn": "Burn after reading",
       "backToBlog": "Back to blog",
       "logout": "Sign out",
-      "labs": "Cisco Lab"
+      "labs": "Cisco Lab",
+      "html": "HTML preview"
     },
     "dashboard": {
       "title": "Admin",
@@ -370,20 +371,33 @@
       "intro": "Progress is saved in this browser separately for each version.",
       "temporary": "Temporary online collection. Not yet checked against the training screenshots.",
       "custom": "Custom lab collection",
-      "replace": "Replace ENARSI labs",
-      "hint": "Choose a self-contained HTML file up to 32 MB, including images and scripts.",
-      "confirm": "Replace the current ENARSI labs with {name}? Keep a copy of the original first.",
-      "invalid": "Select a complete HTML file up to 32 MB.",
-      "uploading": "Uploading labs…",
-      "saved": "Labs updated.",
       "failed": "Check your connection and sign-in status, then retry.",
       "loading": "Loading lab…",
       "storage": "Browser storage unavailable. Progress may be lost."
+    },
+    "html": {
+      "title": "HTML preview",
+      "intro": "Only you can view these files. They stay until you delete them. Files with the same name are saved separately.",
+      "hint": "Choose one UTF-8 .html or .htm file up to 32 MiB. Embed images, styles and scripts. External resources are blocked.",
+      "upload": "Upload file",
+      "invalid": "Choose a non-empty HTML file up to 32 MiB with a filename of at most 150 bytes.",
+      "uploading": "Uploading…",
+      "deleting": "Deleting…",
+      "loading": "Opening…",
+      "failed": "Check your connection and sign-in status, then try again.",
+      "saved": "File saved.",
+      "removed": "File deleted.",
+      "empty": "No files yet.",
+      "preview": "Preview",
+      "delete": "Delete {name}",
+      "confirm": "Permanently delete {name}?",
+      "scripts": "Enable scripts only for trusted files",
+      "close": "Close preview"
     }
   },
   "Burn": {
     "title": "Burn after reading",
-    "metadataDescription": "Open a private message that can be read once.",
+    "metadataDescription": "Create an encrypted message without signing in. The link expires when the recipient reveals it.",
     "createDescription": "Create a one-time link to share a text message.",
     "messageLabel": "Message",
     "byteCount": "{used, number} / {max, number} bytes",
@@ -418,7 +432,9 @@
     "revealed": "Message claimed. The link has expired.",
     "unavailable": "This message is no longer available.",
     "readError": "Unable to open the message. If it was already claimed, it may be unavailable.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "publicHint": "No sign-in required. Each IP address can create up to 5 messages every 10 minutes.",
+    "limited": "Creation limit reached. Try again in 10 minutes."
   },
   "Environment": {
     "metadataTitle": "Home environment",

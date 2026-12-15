@@ -178,7 +178,8 @@
       "burn": "阅后即焚",
       "backToBlog": "返回博客",
       "logout": "退出登录",
-      "labs": "Cisco Lab"
+      "labs": "Cisco Lab",
+      "html": "HTML 预览"
     },
     "dashboard": {
       "title": "后台管理",
@@ -370,20 +371,33 @@
       "intro": "练习进度保存在当前浏览器中，按题库版本区分。",
       "temporary": "网络整理版 · 临时题库，尚未按培训机构截图校对。",
       "custom": "已上传自定义题库",
-      "replace": "替换 ENARSI 题库",
-      "hint": "请选择包含图片和脚本的完整 HTML 文件，最大 32 MB。",
-      "confirm": "确认使用「{name}」覆盖当前 ENARSI 题库？请先保留原文件。",
-      "invalid": "请选择不超过 32 MB 的完整 HTML 文件。",
-      "uploading": "正在上传题库…",
-      "saved": "题库已更新。",
       "failed": "操作失败，请检查登录状态和网络后重试。",
       "loading": "正在加载实验…",
       "storage": "浏览器存储不可用，练习进度可能无法保存。"
+    },
+    "html": {
+      "title": "HTML 预览",
+      "intro": "只有你能查看，文件保留到手动删除。同名文件会分别保存。",
+      "hint": "选择单个 UTF-8 编码的 .html 或 .htm 文件，最大 32 MiB。请内嵌图片、样式和脚本，预览不加载外部资源。",
+      "upload": "上传文件",
+      "invalid": "请选择非空的 HTML 文件，大小不超过 32 MiB，文件名不超过 150 字节。",
+      "uploading": "正在上传…",
+      "deleting": "正在删除…",
+      "loading": "正在打开…",
+      "failed": "操作失败，请检查登录状态和网络后重试。",
+      "saved": "文件已保存。",
+      "removed": "文件已删除。",
+      "empty": "还没有上传文件。",
+      "preview": "预览",
+      "delete": "删除「{name}」",
+      "confirm": "确定永久删除「{name}」吗？",
+      "scripts": "仅对可信文件启用脚本",
+      "close": "关闭预览"
     }
   },
   "Burn": {
     "title": "阅后即焚",
-    "metadataDescription": "打开一条只能读取一次的私密消息。",
+    "metadataDescription": "免登录创建加密消息，收件人确认查看后链接失效。",
     "createDescription": "创建一次性文本链接，发给需要查看消息的人。",
     "messageLabel": "消息正文",
     "byteCount": "{used, number} / {max, number} 字节",
@@ -418,7 +432,9 @@
     "revealed": "消息已领取，链接已失效。",
     "unavailable": "消息已失效。",
     "readError": "读取失败。若服务器已完成领取，消息可能已失效。",
-    "retry": "再次尝试"
+    "retry": "再次尝试",
+    "publicHint": "无需登录。每个 IP 每 10 分钟最多创建 5 条消息。",
+    "limited": "创建次数已达上限，请在 10 分钟后重试。"
   },
   "Environment": {
     "metadataTitle": "家中环境",

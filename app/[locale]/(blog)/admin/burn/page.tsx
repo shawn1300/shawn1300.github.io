@@ -4,7 +4,7 @@ import { redirect } from "@/i18n/navigation";
 import { localePath, type Locale } from "@/i18n/routing";
 import { getBurnOwnerAccess } from "@/lib/burn/owner";
 
-import { BurnForm } from "./burn-form";
+import { BurnForm } from "@/components/burn/burn-form";
 
 export default async function AdminBurnPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
@@ -20,7 +20,7 @@ export default async function AdminBurnPage({ params }: { params: Promise<{ loca
         <p className="text-sm text-muted-foreground">{t("createDescription")}</p>
       </div>
       {access === "allowed" ? (
-        <BurnForm readPath={localePath(locale, "/burn")} />
+        <BurnForm owner readPath={localePath(locale, "/burn")} />
       ) : (
         <p className="rounded-lg border border-border p-4 text-sm" role="status">
           {t(access === "unconfigured" ? "unconfigured" : "forbidden")}

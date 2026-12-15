@@ -3,6 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 
+import { BurnForm } from "@/components/burn/burn-form";
 import { Button } from "@/components/ui/button";
 import { decryptBurnMessage } from "@/lib/burn/crypto";
 import { parseBurnFragment, readBurnCiphertext } from "@/lib/burn/protocol";
@@ -24,11 +25,21 @@ function serverFragment() {
   return null;
 }
 
-export function BurnReader() {
+export function BurnReader({ readPath }: { readPath: string }) {
   const t = useTranslations("Burn");
   const fragment = useSyncExternalStore(subscribeToFragment, currentFragment, serverFragment);
 
   if (fragment === null) return <p className="text-sm text-muted-foreground">{t("readerLoading")}</p>;
+
+  if (!fragment) {
+    return (
+      <div className="space-y-3">
+        <p className="text-sm text-muted-foreground">{t("publicHint")}</p>
+        <BurnForm readPath={readPath} />
+        <p className="text-xs text-muted-foreground">{t("readHint")}</p>
+      </div>
+    );
+  }
 
   const link = parseBurnFragment(fragment);
   if (!link) return <p className="text-sm text-muted-foreground">{t("invalidLink")}</p>;

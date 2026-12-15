@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { ThemeProvider } from "@/components/theme-provider";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import type { Locale } from "@/i18n/routing";
+import { localePath, type Locale } from "@/i18n/routing";
 
 import { BurnReader } from "./burn-reader";
 
@@ -34,7 +34,7 @@ export default async function BurnPage({ params }: { params: Promise<{ locale: L
             <h1 className="text-xl font-semibold tracking-tight">{t("title")}</h1>
           </CardHeader>
           <CardContent className="px-0 py-4">
-            <BurnReader />
+            <BurnReader readPath={localePath(locale, "/burn")} />
           </CardContent>
         </Card>
       </main>
