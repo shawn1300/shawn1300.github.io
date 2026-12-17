@@ -2,8 +2,8 @@ import { createAuthenticatedAdminContext } from "@/lib/supabase/authenticated-ad
 import { previewFolder, previewLimit, validPreviewKey, validPreviewName } from "@/lib/html-preview";
 import { bucket } from "@/lib/labs";
 
-const headers = { "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" };
-const fail = (status: number) => new Response(null, { status, headers });
+import { shareFolder } from "@/lib/html-share";
+import { fail, headers, streamPreview } from "@/lib/html-stream";
 
 export async function POST(request: Request) {
   if (request.headers.get("origin") !== new URL(request.url).origin) return fail(403);
@@ -25,25 +25,29 @@ export async function GET(request: Request) {
   const key = new URL(request.url).searchParams.get("key");
   if (!validPreviewKey(key)) return fail(400);
   if (!(await createAuthenticatedAdminContext())) return fail(401);
+  return streamPreview(key, request);
+}
 
-  const secret = process.env.SUPABASE_SERVICE_ROLE_KEY!;
-  const path = `/storage/v1/object/authenticated/${bucket}/${previewFolder}/${key}`;
-  const url = new URL(path, process.env.NEXT_PUBLIC_SUPABASE_URL);
-  url.searchParams.set("cacheNonce", crypto.randomUUID());
-  const file = await fetch(url, {
-    headers: { apikey: secret, Authorization: `Bearer ${secret}` },
-    cache: "no-store", redirect: "error", signal: request.signal,
-  });
-  if (!file.ok || !file.body) return fail(file.status === 400 || file.status === 404 ? 404 : 502);
-  return new Response(file.body, {
-    headers: {
-      ...headers,
-      "Content-Type": "application/octet-stream",
-      "Content-Disposition": "attachment",
-      "Content-Security-Policy": "default-src 'none'; sandbox",
-      "Cross-Origin-Resource-Policy": "same-origin",
-    },
-  });
+export async function PATCH(request: Request) {
+  if (request.headers.get("origin") !== new URL(request.url).origin) return fail(403);
+  const context = await createAuthenticatedAdminContext();
+  if (!context) return fail(401);
+  const body = await request.json().catch(() => null);
+  if (!validPreviewKey(body?.key) || typeof body.shared !== "boolean") return fail(400);
+  const store = context.supabase.storage.from(bucket);
+  const marker = shareFolder + "/" + body.key;
+  if (body.shared) {
+    const file = await store.info(previewFolder + "/" + body.key);
+    if (file.error || !file.data) return fail(404);
+    const { error } = await store.upload(marker, new Uint8Array([1]), {
+      contentType: "application/octet-stream", upsert: false, cacheControl: "0",
+    });
+    if (error && error.statusCode !== "409") return fail(502);
+  } else {
+    const { error } = await store.remove([marker]);
+    if (error) return fail(502);
+  }
+  return new Response(null, { status: 204, headers });
 }
 
 export async function DELETE(request: Request) {
@@ -52,6 +56,6 @@ export async function DELETE(request: Request) {
   if (!validPreviewKey(key)) return fail(400);
   const context = await createAuthenticatedAdminContext();
   if (!context) return fail(401);
-  const { error } = await context.supabase.storage.from(bucket).remove([previewFolder + "/" + key]);
+  const { error } = await context.supabase.storage.from(bucket).remove([shareFolder + "/" + key, previewFolder + "/" + key]);
   return error ? fail(502) : new Response(null, { status: 204, headers });
 }

@@ -20,3 +20,7 @@ export function previewDocument(source: string, scripts: boolean) {
   return '<!doctype html><meta charset="utf-8"><meta name="referrer" content="no-referrer">' +
     '<meta http-equiv="Content-Security-Policy" content="' + policy + '">' + source;
 }
+
+export function sharePrefix(token: string) {
+  return /^[a-f0-9]{32}\.[A-Za-z0-9_-]{43}$/.test(token) ? token.slice(0, 32) + "-" : null;
+}

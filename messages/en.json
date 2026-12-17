@@ -377,7 +377,7 @@
     },
     "html": {
       "title": "HTML preview",
-      "intro": "Only you can view these files. They stay until you delete them. Files with the same name are saved separately.",
+      "intro": "Files are private until shared and kept until you delete them. Anyone with a shared link can view and save the content without signing in.",
       "hint": "Choose one UTF-8 .html or .htm file up to 32 MiB. Embed images, styles and scripts. External resources are blocked.",
       "upload": "Upload file",
       "invalid": "Choose a non-empty HTML file up to 32 MiB with a filename of at most 150 bytes.",
@@ -392,7 +392,18 @@
       "delete": "Delete {name}",
       "confirm": "Permanently delete {name}?",
       "scripts": "Enable scripts only for trusted files",
-      "close": "Close preview"
+      "close": "Close preview",
+      "share": "Share",
+      "copy": "Copy link",
+      "copied": "Copied",
+      "revoke": "Stop sharing",
+      "revokeConfirm": "Stop sharing {name}? The old link will be permanently disabled.",
+      "sharing": "Updating sharing…",
+      "shared": "Sharing enabled. Copy the link to send it.",
+      "revoked": "Sharing stopped. The old link is disabled.",
+      "unavailable": "This link is incomplete or no longer valid. Ask the sender for a new link.",
+      "readError": "Unable to open this file. Please try again later.",
+      "retry": "Reload"
     }
   },
   "Burn": {

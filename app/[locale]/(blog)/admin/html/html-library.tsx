@@ -2,16 +2,17 @@
 
 import { useRef, useState, useTransition, type FormEvent } from "react";
 import { useFormatter, useTranslations } from "next-intl";
-import { FileCode2, Trash2, Upload, X } from "lucide-react";
+import { FileCode2, Link2, Link2Off, Trash2, Upload, X } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { bucket } from "@/lib/labs";
-import { previewDocument, previewFolder, previewLimit, validPreviewName } from "@/lib/html-preview";
+import { HtmlFrame } from "@/components/html-frame";
+import { previewFolder, previewLimit, validPreviewName } from "@/lib/html-preview";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-export type PreviewFile = { key: string; name: string; created: string; size: number };
-type Status = "invalid" | "uploading" | "deleting" | "loading" | "failed" | "saved" | "removed";
+export type PreviewFile = { key: string; name: string; created: string; size: number; token: string | null };
+type Status = "invalid" | "uploading" | "deleting" | "loading" | "failed" | "saved" | "removed" | "sharing" | "shared" | "revoked";
 
 export function HtmlLibrary({ files }: { files: PreviewFile[] }) {
   const t = useTranslations("Admin.html");
@@ -22,7 +23,23 @@ export function HtmlLibrary({ files }: { files: PreviewFile[] }) {
   const [current, setCurrent] = useState<{ name: string; html: string } | null>(null);
   const [scripts, setScripts] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
-  const busy = refreshing || status === "uploading" || status === "deleting" || status === "loading";
+  const busy = status === "sharing" || refreshing || status === "uploading" || status === "deleting" || status === "loading";
+
+  async function toggleShare(file: PreviewFile) {
+    if (busy || (file.token && !window.confirm(t("revokeConfirm", { name: file.name })))) return;
+    setStatus("sharing");
+    try {
+      const response = await fetch("/api/admin/html", {
+        method: "PATCH", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ key: file.key, shared: !file.token }),
+      });
+      if (!response.ok) throw new Error();
+      setStatus(file.token ? "revoked" : "shared");
+      refresh(() => router.refresh());
+    } catch {
+      setStatus("failed");
+    }
+  }
 
   async function upload(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -90,18 +107,24 @@ export function HtmlLibrary({ files }: { files: PreviewFile[] }) {
       {!files.length && <p className="text-muted-foreground">{t("empty")}</p>}
       <ul className="divide-y">
         {files.map(file => (
-          <li key={file.key} className="flex items-center gap-3 py-4">
+          <li key={file.key} className="flex flex-wrap items-center gap-3 py-4">
             <FileCode2 className="size-5 shrink-0 text-muted-foreground" />
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-1 basis-48">
               <p className="wrap-anywhere">{file.name}</p>
               <span className="text-xs text-muted-foreground">
                 {fmt.dateTime(new Date(file.created), { dateStyle: "medium", timeStyle: "short" })}
                 {" · "}{fmt.number(file.size / 1024, { maximumFractionDigits: 1 })} KiB
               </span>
             </div>
-            <Button variant="outline" disabled={busy} onClick={() => openFile(file)}>{t("preview")}</Button>
-            <Button variant="ghost" size="icon" disabled={busy} aria-label={t("delete", { name: file.name })}
-              onClick={() => openFile(file, true)}><Trash2 /></Button>
+            <div className="flex flex-wrap items-center gap-2">
+              <Button variant="outline" disabled={busy} onClick={() => openFile(file)}>{t("preview")}</Button>
+              {file.token && <CopyLink key={file.token} token={file.token} disabled={busy} />}
+              <Button variant={file.token ? "ghost" : "outline"} disabled={busy} onClick={() => toggleShare(file)}>
+                {file.token ? <Link2Off /> : <Link2 />}{t(file.token ? "revoke" : "share")}
+              </Button>
+              <Button variant="ghost" size="icon" disabled={busy} aria-label={t("delete", { name: file.name })}
+                onClick={() => openFile(file, true)}><Trash2 /></Button>
+            </div>
           </li>
         ))}
       </ul>
@@ -115,12 +138,32 @@ export function HtmlLibrary({ files }: { files: PreviewFile[] }) {
           </label>
           <Button size="icon" variant="outline" aria-label={t("close")} onClick={() => dialog.current?.close()}><X /></Button>
         </header>
-        {current && (
-          <iframe key={String(scripts)} title={current.name} className="min-h-0 w-full flex-1 border-0 bg-white"
-            referrerPolicy="no-referrer" sandbox={scripts ? "allow-scripts" : ""}
-            srcDoc={previewDocument(current.html, scripts)} />
-        )}
+        {current && <HtmlFrame title={current.name} html={current.html} scripts={scripts} />}
       </dialog>
     </>
+  );
+}
+
+function CopyLink({ token, disabled }: { token: string; disabled: boolean }) {
+  const t = useTranslations("Admin.html");
+  const [manual, setManual] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  async function copy() {
+    const url = new URL("/html#" + token, window.location.origin).href;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setManual(url);
+    }
+  }
+
+  return manual ? (
+    <Input autoFocus readOnly value={manual} aria-label={t("copy")} className="w-44"
+      onFocus={event => event.target.select()} onClick={event => event.currentTarget.select()} />
+  ) : (
+    <Button disabled={disabled} onClick={copy}><Link2 />{t(copied ? "copied" : "copy")}</Button>
   );
 }
