@@ -33,7 +33,10 @@ export default async function HtmlPage({ params }: { params: Promise<{ locale: L
     const marker = markers.get(file.name);
     if (validPreviewName(name)) files.push({
       key: file.name, name, created: file.created_at, size: Number(file.metadata?.size ?? 0),
-      token: marker ? shareToken(file.name, marker, process.env.SUPABASE_SERVICE_ROLE_KEY!) : null,
+      links: marker ? {
+        standard: shareToken(file.name, marker, process.env.SUPABASE_SERVICE_ROLE_KEY!),
+        interactive: shareToken(file.name, marker, process.env.SUPABASE_SERVICE_ROLE_KEY!, true),
+      } : null,
     });
   }
   files.sort((a, b) => Date.parse(b.created) - Date.parse(a.created));

@@ -22,5 +22,9 @@ export function previewDocument(source: string, scripts: boolean) {
 }
 
 export function sharePrefix(token: string) {
-  return /^[a-f0-9]{32}\.[A-Za-z0-9_-]{43}$/.test(token) ? token.slice(0, 32) + "-" : null;
+  return /^[a-f0-9]{32}\.[A-Za-z0-9_-]{43}(?:\.js)?$/.test(token) ? token.slice(0, 32) + "-" : null;
+}
+
+export function shareStartsWithScripts(token: string | null) {
+  return token?.endsWith(".js") ?? false;
 }

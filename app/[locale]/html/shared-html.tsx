@@ -4,7 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { FileCode2 } from "lucide-react";
 import { HtmlFrame } from "@/components/html-frame";
-import { sharePrefix } from "@/lib/html-preview";
+import { sharePrefix, shareStartsWithScripts } from "@/lib/html-preview";
 import { Button } from "@/components/ui/button";
 
 function subscribe(update: () => void) {
@@ -19,7 +19,7 @@ export function SharedHtml() {
 
 function Viewer({ token }: { token: string | null }) {
   const t = useTranslations("Admin.html");
-  const [scripts, setScripts] = useState(false);
+  const [scripts, setScripts] = useState(() => shareStartsWithScripts(token));
   const [html, setHtml] = useState<string | null>(null);
   const [status, setStatus] = useState<"loading" | "unavailable" | "readError">("loading");
 

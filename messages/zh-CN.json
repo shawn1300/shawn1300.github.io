@@ -397,13 +397,15 @@
       "copy": "复制链接",
       "copied": "已复制",
       "revoke": "取消分享",
-      "revokeConfirm": "确定取消「{name}」的分享吗？旧链接将永久失效。",
+      "revokeConfirm": "确定取消「{name}」的分享吗？该文件的所有分享链接都将失效。",
       "sharing": "正在更新分享设置…",
-      "shared": "已开启分享。点击「复制链接」即可发送给别人。",
+      "shared": "已开启分享。选择脚本设置后，点击「复制链接」。",
       "revoked": "已取消分享，旧链接已失效。",
       "unavailable": "链接不完整或已失效，请向分享者索取新链接。",
       "readError": "暂时无法打开文件，请稍后重试。",
-      "retry": "重新加载"
+      "retry": "重新加载",
+      "autoScripts": "打开链接时自动启用 JavaScript",
+      "autoScriptsHint": "仅对可信文件勾选。此选项只影响本次复制的链接。"
     }
   },
   "Burn": {

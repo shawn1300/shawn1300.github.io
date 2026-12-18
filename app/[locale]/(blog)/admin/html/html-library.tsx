@@ -11,7 +11,8 @@ import { previewFolder, previewLimit, validPreviewName } from "@/lib/html-previe
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-export type PreviewFile = { key: string; name: string; created: string; size: number; token: string | null };
+type ShareLinks = { standard: string; interactive: string };
+export type PreviewFile = { key: string; name: string; created: string; size: number; links: ShareLinks | null };
 type Status = "invalid" | "uploading" | "deleting" | "loading" | "failed" | "saved" | "removed" | "sharing" | "shared" | "revoked";
 
 export function HtmlLibrary({ files }: { files: PreviewFile[] }) {
@@ -26,15 +27,15 @@ export function HtmlLibrary({ files }: { files: PreviewFile[] }) {
   const busy = status === "sharing" || refreshing || status === "uploading" || status === "deleting" || status === "loading";
 
   async function toggleShare(file: PreviewFile) {
-    if (busy || (file.token && !window.confirm(t("revokeConfirm", { name: file.name })))) return;
+    if (busy || (file.links && !window.confirm(t("revokeConfirm", { name: file.name })))) return;
     setStatus("sharing");
     try {
       const response = await fetch("/api/admin/html", {
         method: "PATCH", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ key: file.key, shared: !file.token }),
+        body: JSON.stringify({ key: file.key, shared: !file.links }),
       });
       if (!response.ok) throw new Error();
-      setStatus(file.token ? "revoked" : "shared");
+      setStatus(file.links ? "revoked" : "shared");
       refresh(() => router.refresh());
     } catch {
       setStatus("failed");
@@ -118,13 +119,15 @@ export function HtmlLibrary({ files }: { files: PreviewFile[] }) {
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <Button variant="outline" disabled={busy} onClick={() => openFile(file)}>{t("preview")}</Button>
-              {file.token && <CopyLink key={file.token} token={file.token} disabled={busy} />}
-              <Button variant={file.token ? "ghost" : "outline"} disabled={busy} onClick={() => toggleShare(file)}>
-                {file.token ? <Link2Off /> : <Link2 />}{t(file.token ? "revoke" : "share")}
+              <Button variant={file.links ? "ghost" : "outline"} disabled={busy} onClick={() => toggleShare(file)}>
+                {file.links ? <Link2Off /> : <Link2 />}{t(file.links ? "revoke" : "share")}
               </Button>
               <Button variant="ghost" size="icon" disabled={busy} aria-label={t("delete", { name: file.name })}
                 onClick={() => openFile(file, true)}><Trash2 /></Button>
             </div>
+            {file.links && (
+              <ShareOptions key={file.links.standard} links={file.links} disabled={busy} />
+            )}
           </li>
         ))}
       </ul>
@@ -141,6 +144,25 @@ export function HtmlLibrary({ files }: { files: PreviewFile[] }) {
         {current && <HtmlFrame title={current.name} html={current.html} scripts={scripts} />}
       </dialog>
     </>
+  );
+}
+
+function ShareOptions({ links, disabled }: { links: ShareLinks; disabled: boolean }) {
+  const t = useTranslations("Admin.html");
+  const [scripts, setScripts] = useState(false);
+  const token = scripts ? links.interactive : links.standard;
+  return (
+    <div className="flex w-full flex-wrap items-center gap-3 rounded-lg bg-muted/50 p-3">
+      <div className="min-w-0 flex-1 basis-56 space-y-1">
+        <label className="flex items-center gap-2 text-sm font-medium">
+          <input type="checkbox" checked={scripts} disabled={disabled}
+            onChange={event => setScripts(event.target.checked)} />
+          {t("autoScripts")}
+        </label>
+        <p className="text-xs text-muted-foreground">{t("autoScriptsHint")}</p>
+      </div>
+      <CopyLink key={token} token={token} disabled={disabled} />
+    </div>
   );
 }
 

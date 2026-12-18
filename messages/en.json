@@ -397,13 +397,15 @@
       "copy": "Copy link",
       "copied": "Copied",
       "revoke": "Stop sharing",
-      "revokeConfirm": "Stop sharing {name}? The old link will be permanently disabled.",
+      "revokeConfirm": "Stop sharing {name}? All links to this file will stop working.",
       "sharing": "Updating sharing…",
-      "shared": "Sharing enabled. Copy the link to send it.",
+      "shared": "Sharing is on. Choose your JavaScript setting and copy the link.",
       "revoked": "Sharing stopped. The old link is disabled.",
       "unavailable": "This link is incomplete or no longer valid. Ask the sender for a new link.",
       "readError": "Unable to open this file. Please try again later.",
-      "retry": "Reload"
+      "retry": "Reload",
+      "autoScripts": "Enable JavaScript when the link opens",
+      "autoScriptsHint": "Only use this for trusted files. This setting applies only to the link you copy."
     }
   },
   "Burn": {
